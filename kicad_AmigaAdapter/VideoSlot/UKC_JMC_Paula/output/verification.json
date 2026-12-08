@@ -71,6 +71,16 @@
       }
     }
   },
+  "jmc_logo": {
+    "j_top_right_corner": "square",
+    "printed_left_gap_mm": 2.0,
+    "printed_top_gap_mm": 2.0,
+    "printed_top_left_mm": [
+      93.66352,
+      61.47664
+    ],
+    "front_silkscreen_only": true
+  },
   "drc_by_type": {
     "clearance": 2,
     "starved_thermal": 12,

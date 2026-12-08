@@ -1,12 +1,12 @@
 # RGBtoHDMI + Paula Audio
 
-**Rev 6**, modified by **Paul**, 8 December 2026.
+**Rev 7**, modified by **Paul**, 8 December 2026.
 
-Adds a right-angle Paula audio output to the Amiga video-slot adapter. Rev 6 turns the audio header 180° to point left and labels it Audio; its four hole positions are retained. The left button header is aligned with the right one. UK Computing and JMC logos are printed on the front silkscreen.
+Adds a right-angle Paula audio output to the Amiga video-slot adapter. The audio header points left and is labelled Audio. Rev 7 squares the JMC logo’s upper-right J corner and gives it equal 2 mm gaps from the top and left board edges. The aligned button headers and other component positions are retained.
 
-- [Gerbers for JLCPCB](RGBtoHDMI_Paula_Rev6_Gerbers_PROTOTYPE.zip)
+- [Gerbers for JLCPCB](RGBtoHDMI_Paula_Rev7_Gerbers_PROTOTYPE.zip)
 - [KiCad PCB](output/RGBtoHDMI_V1.1_Paula.kicad_pcb) · [KiCad project](output/RGBtoHDMI_V1.1_Paula.kicad_pro)
-- [Front preview](output/RGBtoHDMI_Paula_Rev6_Preview.png) · [Rear preview](output/RGBtoHDMI_Paula_Rev6_Back.png)
+- [Front preview](output/RGBtoHDMI_Paula_Rev7_Preview.png) · [Rear preview](output/RGBtoHDMI_Paula_Rev7_Back.png)
 
 ## Wiring
 

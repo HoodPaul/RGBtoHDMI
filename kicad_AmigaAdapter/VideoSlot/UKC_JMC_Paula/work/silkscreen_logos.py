@@ -2,11 +2,13 @@
 
 This is a CAD conversion of their alpha silhouettes. It does not invent artwork.
 Raster rectangles are merged vertically to keep the resulting PCB compact.
+The optional JMC corner correction follows the supplied square-corner reference.
 """
 from PIL import Image
 import pcbnew as pcb
 
-def add_logo(board, source, reference, x, y, width_mm, pitch_mm=0.075):
+def add_logo(board, source, reference, x, y, width_mm, pitch_mm=0.075,
+             square_j_top_right=False):
     alpha = Image.open(source).convert('RGBA').getchannel('A')
     box = alpha.getbbox()
     assert box, 'The logo has no visible artwork'
@@ -35,6 +37,15 @@ def add_logo(board, source, reference, x, y, width_mm, pitch_mm=0.075):
                 rectangles.append((run[0], active.pop(run), run[1], row))
         for run in runs:
             active.setdefault(run, row)
+
+    if square_j_top_right:
+        # Rev 7: correct the J to the supplied square-corner reference in CAD.
+        # Retain the lower J curve and all M/C contours. The first scan row
+        # contains only an isolated raised edge artefact in the source image.
+        assert (width, height) == (267, 53)
+        rectangles = [(left, max(top, 1), right, bottom)
+                      for left, top, right, bottom in rectangles if bottom > 1]
+        rectangles.append((0, 1, 79, 14))
 
     footprint = pcb.FOOTPRINT(board)
     footprint.SetReference(reference)

@@ -1,0 +1,36 @@
+{
+  "revision": 7,
+  "compared_with_revision": 6,
+  "only_cad_geometry_change": "LOGO_JMC front silkscreen",
+  "jmc_logo": {
+    "j_top_right_corner": "square",
+    "printed_left_gap_mm": 2.0,
+    "printed_top_gap_mm": 2.0,
+    "printed_top_left_mm": [
+      93.66352,
+      61.47664
+    ],
+    "front_silkscreen_only": true
+  },
+  "all_copper_tracks_and_vias_unchanged": true,
+  "all_component_pads_and_drills_unchanged": true,
+  "all_zone_blocks_including_filled_copper_preserved": true,
+  "other_footprints_and_board_drawings_unchanged": true,
+  "non_front_silk_cam_files_byte_identical": [
+    "RGBtoHDMI_V1.1_Paula-B_Cu.gbl",
+    "RGBtoHDMI_V1.1_Paula-B_Mask.gbs",
+    "RGBtoHDMI_V1.1_Paula-B_Paste.gbp",
+    "RGBtoHDMI_V1.1_Paula-B_Silkscreen.gbo",
+    "RGBtoHDMI_V1.1_Paula-Edge_Cuts.gm1",
+    "RGBtoHDMI_V1.1_Paula-F_Cu.gtl",
+    "RGBtoHDMI_V1.1_Paula-F_Mask.gts",
+    "RGBtoHDMI_V1.1_Paula-F_Paste.gtp",
+    "RGBtoHDMI_V1.1_Paula-NPTH.drl",
+    "RGBtoHDMI_V1.1_Paula-PTH.drl",
+    "RGBtoHDMI_V1.1_Paula-job.gbrjob"
+  ],
+  "new_drc_findings": 0,
+  "unconnected_items": 0,
+  "all_pcb_source_outside_JMC_footprint_byte_identical": true,
+  "project_settings_byte_identical": true
+}

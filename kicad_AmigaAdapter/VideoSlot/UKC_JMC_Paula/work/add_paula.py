@@ -141,6 +141,18 @@ u3 = next(f for f in board.GetFootprints() if f.GetReference() == 'U3')
 u3.Reference().SetPosition(pcb.VECTOR2I(u3.Reference().GetPosition().x, u2.Reference().GetPosition().y))
 text('RGBtoHDMI V1.1 + Paula\nBased on work by hoglet67', 168.5, 62.5, 1.0)
 add_logo(board, ROOT/'assets/uk-computing.png', 'LOGO_UKC', 104.5, 96.0, 20.0)
-add_logo(board, ROOT/'assets/jmc.png', 'LOGO_JMC', 104.5, 62.6, 20.0)
+add_logo(board, ROOT/'assets/jmc.png', 'LOGO_JMC', 104.5, 62.6, 20.0,
+         square_j_top_right=True)
+# Set equal 2 mm gaps from the true outline centre lines to the printed ink.
+jmc = next(f for f in board.GetFootprints() if f.GetReference() == 'LOGO_JMC')
+jmc_shapes = [s for s in jmc.GraphicalItems() if isinstance(s, pcb.PCB_SHAPE)]
+edges = [s for s in board.GetDrawings()
+         if isinstance(s, pcb.PCB_SHAPE) and s.GetLayer() == pcb.Edge_Cuts]
+edge_left = min(min(s.GetStart().x, s.GetEnd().x) for s in edges)
+edge_top = min(min(s.GetStart().y, s.GetEnd().y) for s in edges)
+ink_left = min(s.GetStart().x for s in jmc_shapes)
+ink_top = min(s.GetStart().y for s in jmc_shapes)
+jmc.Move(pcb.VECTOR2I(edge_left + pcb.FromMM(2.0) - ink_left,
+                      edge_top + pcb.FromMM(2.0) - ink_top))
 pcb.SaveBoard(str(OUT / 'RGBtoHDMI_V1.1_Paula.kicad_pcb'), board)
 print('Saved', OUT / 'RGBtoHDMI_V1.1_Paula.kicad_pcb')

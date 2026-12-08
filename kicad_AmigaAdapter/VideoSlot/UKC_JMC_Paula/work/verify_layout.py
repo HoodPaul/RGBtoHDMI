@@ -61,9 +61,18 @@ assert sum(1 for _ in modified.GetFootprints()) == len(oldfps)+3
 
 baseline = json.loads((ROOT/'work/baseline-refilled-drc.json').read_text())
 result = json.loads((ROOT/'output/modified-drc.json').read_text())
-def issue_key(v): return v['type'],tuple(sorted(x['uuid'] for x in v['items']))
-oldissues = {issue_key(v) for v in baseline['violations']}
-introduced = [v for v in result['violations'] if issue_key(v) not in oldissues]
+def issue_key(v):
+    # Legacy drawing UUIDs can change when the original board is upgraded.
+    # Match the actual finding, item descriptions and exact positions instead.
+    # A missing library warning is independent of a footprint's position.
+    return (v['type'], v['severity'], v['description'],
+            tuple(sorted((x['description'],
+                          () if v['type'] == 'lib_footprint_issues'
+                          else (x['pos']['x'], x['pos']['y']))
+                         for x in v['items'])))
+oldissues = Counter(issue_key(v) for v in baseline['violations'])
+additional = Counter(issue_key(v) for v in result['violations']) - oldissues
+introduced = [v for v in result['violations'] if issue_key(v) in additional]
 assert not introduced, introduced
 assert not result['unconnected_items']
 
@@ -90,6 +99,22 @@ for number, (net, y) in expected_audio.items():
                and d.GetTextAngle().AsDegrees() % 360 == 270
                for d in modified.GetDrawings())
 
+jmc = next(f for f in modified.GetFootprints() if f.GetReference() == 'LOGO_JMC')
+assert not list(jmc.Pads())
+jmc_shapes = [s for s in jmc.GraphicalItems() if isinstance(s, p.PCB_SHAPE)]
+assert all(s.GetLayer() == p.F_SilkS for s in jmc_shapes)
+ink_left = min(s.GetStart().x for s in jmc_shapes)
+ink_top = min(s.GetStart().y for s in jmc_shapes)
+edges = [s for s in modified.GetDrawings()
+         if isinstance(s, p.PCB_SHAPE) and s.GetLayer() == p.Edge_Cuts]
+edge_left = min(min(s.GetStart().x, s.GetEnd().x) for s in edges)
+edge_top = min(min(s.GetStart().y, s.GetEnd().y) for s in edges)
+assert ink_left - edge_left == ink_top - edge_top == p.FromMM(2.0)
+assert any(xy(s.GetStart()) == (ink_left, ink_top)
+           and xy(s.GetEnd()) == (ink_left + p.FromMM(5.925),
+                                  ink_top + p.FromMM(0.975))
+           and s.IsSolidFill() for s in jmc_shapes), 'J top corner is not square'
+
 report = {
  'existing_footprints_with_fixed_position': len(oldfps)-1,
  'existing_pads_with_fixed_position': sum(len(list(f.Pads())) for f in original.GetFootprints())-2,
@@ -109,6 +134,13 @@ report = {
      'pad_row_x_mm': 215.0, 'centre_y_mm': 98.81,
      'top_to_bottom': 'L G G R', 'square_pin_1': 'bottom, Right',
      'pinout': {n: {'net': net, 'y_mm': y} for n, (net, y) in expected_audio.items()},
+ },
+ 'jmc_logo': {
+     'j_top_right_corner': 'square',
+     'printed_left_gap_mm': p.ToMM(ink_left - edge_left),
+     'printed_top_gap_mm': p.ToMM(ink_top - edge_top),
+     'printed_top_left_mm': [p.ToMM(ink_left), p.ToMM(ink_top)],
+     'front_silkscreen_only': True,
  },
  'drc_by_type': dict(Counter(v['type'] for v in result['violations'])),
  'status': 'PROTOTYPE: existing upstream findings retained; no hardware testing performed'
