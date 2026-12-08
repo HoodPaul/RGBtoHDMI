@@ -1,11 +1,11 @@
-"""Package the Rev 5 fabrication layers with their licence and source notice."""
+"""Package the Rev 6 fabrication layers with their licence and source notice."""
 from pathlib import Path
 import argparse
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FILENAME = 'RGBtoHDMI_Paula_Rev5_Gerbers_PROTOTYPE.zip'
-NOTICE = '''RGBtoHDMI + Paula Audio, Rev 5
+FILENAME = 'RGBtoHDMI_Paula_Rev6_Gerbers_PROTOTYPE.zip'
+NOTICE = '''RGBtoHDMI + Paula Audio, Rev 6
 Independent modification for Paul, 8 December 2026.
 
 Based on hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)'s

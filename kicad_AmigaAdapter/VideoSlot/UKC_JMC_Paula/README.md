@@ -1,16 +1,16 @@
 # RGBtoHDMI + Paula Audio
 
-**Rev 5**, modified by **Paul**, 8 December 2026.
+**Rev 6**, modified by **Paul**, 8 December 2026.
 
-Adds a right-angle Paula audio output to the Amiga video-slot adapter. The left button header is aligned with the right one. UK Computing and JMC logos are printed on the front silkscreen.
+Adds a right-angle Paula audio output to the Amiga video-slot adapter. Rev 6 turns the audio header 180° to point left and labels it Audio; its four hole positions are retained. The left button header is aligned with the right one. UK Computing and JMC logos are printed on the front silkscreen.
 
-- [Gerbers for JLCPCB](RGBtoHDMI_Paula_Rev5_Gerbers_PROTOTYPE.zip)
+- [Gerbers for JLCPCB](RGBtoHDMI_Paula_Rev6_Gerbers_PROTOTYPE.zip)
 - [KiCad PCB](output/RGBtoHDMI_V1.1_Paula.kicad_pcb) · [KiCad project](output/RGBtoHDMI_V1.1_Paula.kicad_pro)
-- [Front preview](output/RGBtoHDMI_Paula_Rev5_Preview.png) · [Rear preview](output/RGBtoHDMI_Paula_Rev5_Back.png)
+- [Front preview](output/RGBtoHDMI_Paula_Rev6_Preview.png) · [Rear preview](output/RGBtoHDMI_Paula_Rev6_Back.png)
 
 ## Wiring
 
-Viewed from the component side, with the edge fingers down, the audio pins run **R–G–G–L from top to bottom**. The square pad is pin 1.
+Viewed from the component side, with the edge fingers down, the audio pins run **L–G–G–R from top to bottom**. The square pad is pin 1, Right, at the bottom.
 
 | Pin | Signal | AmiGUS V13 input |
 |---|---|---|

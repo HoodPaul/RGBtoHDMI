@@ -17,7 +17,7 @@
     "schematic_git_blob_sha1": "8cb56af705ec3ae9858b9fba82925c1813723168",
     "audiot_zip_git_blob_sha1": "7b73522e9917090fe4e2dcf865af2b29440b2036"
   },
-  "revision": 5,
+  "revision": 6,
   "fork": "https://github.com/HoodPaul/RGBtoHDMI",
-  "description": "Printed caption changed to Paula Audio. No electrical or mechanical changes from Rev 4. Pin 1 Right, 2/3 GND, 4 Left rechecked against AmiGUS V13 schematic and published AUDIOT Gerbers."
+  "description": "JPAULA1 rotated 180 degrees about the existing pad-row centre to point left; caption shortened to Audio. Pin 1 remains Right at the bottom, 2/3 GND, 4 Left at the top. Only the two audio signal routes and associated header/pin silkscreen change from Rev 5. Other component and drill positions and the board outline are retained."
 }

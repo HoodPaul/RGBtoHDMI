@@ -44,6 +44,33 @@
   "modified_drc_issues": 91,
   "new_drc_issues": 0,
   "unconnected_items": 0,
+  "audio_header": {
+    "rotation_deg": 180,
+    "points": "left",
+    "caption": "Audio",
+    "pad_row_x_mm": 215.0,
+    "centre_y_mm": 98.81,
+    "top_to_bottom": "L G G R",
+    "square_pin_1": "bottom, Right",
+    "pinout": {
+      "1": {
+        "net": "PAULA_R",
+        "y_mm": 102.62
+      },
+      "2": {
+        "net": "GND",
+        "y_mm": 100.08
+      },
+      "3": {
+        "net": "GND",
+        "y_mm": 97.54
+      },
+      "4": {
+        "net": "PAULA_L",
+        "y_mm": 95.0
+      }
+    }
+  },
   "drc_by_type": {
     "clearance": 2,
     "starved_thermal": 12,

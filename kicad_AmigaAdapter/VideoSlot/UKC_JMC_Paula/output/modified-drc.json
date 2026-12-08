@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-08T11:46:24",
+    "date": "2026-12-08T12:53:49",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -37,20 +37,20 @@
             "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)",
             "items": [
                 {
-                    "description": "Pad 2 [/PiCLK] of U2 on F.Cu",
-                    "pos": {
-                        "x": 168.21234,
-                        "y": 87.8622
-                    },
-                    "uuid": "0156adf9-92d6-4df4-b6cc-d5d60c1fec6a"
-                },
-                {
                     "description": "Track [GND] on F.Cu, length 0.3340 mm",
                     "pos": {
                         "x": 167.56234,
                         "y": 87.8622
                     },
-                    "uuid": "e8e0c298-bc59-41df-b3e7-50bff0220805"
+                    "uuid": "7ce8e43b-e295-43c2-8801-defa856e0f6f"
+                },
+                {
+                    "description": "Pad 2 [/PiCLK] of U2 on F.Cu",
+                    "pos": {
+                        "x": 168.21234,
+                        "y": 87.8622
+                    },
+                    "uuid": "894105e5-089c-4fb3-b349-1d23e8a97095"
                 }
             ],
             "severity": "error",
@@ -60,20 +60,20 @@
             "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)",
             "items": [
                 {
-                    "description": "Pad 19 [Net-(U1-Pad2)] of U2 on F.Cu",
-                    "pos": {
-                        "x": 168.21234,
-                        "y": 81.9622
-                    },
-                    "uuid": "43d48093-7bfe-4ee2-a2c4-029e4fa47460"
-                },
-                {
                     "description": "Track [+3V3] on F.Cu, length 1.5490 mm",
                     "pos": {
                         "x": 167.56234,
                         "y": 81.9622
                     },
-                    "uuid": "e179ad5e-b50c-4512-b1fa-04c25aa7dd50"
+                    "uuid": "6ec839e0-c15d-4184-8131-36a20c04e2d6"
+                },
+                {
+                    "description": "Pad 19 [Net-(U1-Pad2)] of U2 on F.Cu",
+                    "pos": {
+                        "x": 168.21234,
+                        "y": 81.9622
+                    },
+                    "uuid": "7828cce1-dbf1-48e9-bd36-aff91d46164c"
                 }
             ],
             "severity": "error",
@@ -96,76 +96,7 @@
                         "x": 154.5336,
                         "y": 68.326
                     },
-                    "uuid": "521634af-239e-46a1-87a2-6d7e8309eac0"
-                }
-            ],
-            "severity": "error",
-            "type": "starved_thermal"
-        },
-        {
-            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-            "items": [
-                {
-                    "description": "Zone [GND] on B.Cu, priority 0",
-                    "pos": {
-                        "x": 243.6876,
-                        "y": 107.0864
-                    },
-                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
-                },
-                {
-                    "description": "PTH pad 14 [GND] of JRaspberryPiZero1",
-                    "pos": {
-                        "x": 159.6136,
-                        "y": 70.866
-                    },
-                    "uuid": "4b82ccaf-110a-45fe-8d3b-2db78a6b814b"
-                }
-            ],
-            "severity": "error",
-            "type": "starved_thermal"
-        },
-        {
-            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-            "items": [
-                {
-                    "description": "Zone [GND] on B.Cu, priority 0",
-                    "pos": {
-                        "x": 243.6876,
-                        "y": 107.0864
-                    },
-                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
-                },
-                {
-                    "description": "PTH pad 20 [GND] of JRaspberryPiZero1",
-                    "pos": {
-                        "x": 167.2336,
-                        "y": 70.866
-                    },
-                    "uuid": "aaffa57d-12f9-41ea-b698-793ef1604120"
-                }
-            ],
-            "severity": "error",
-            "type": "starved_thermal"
-        },
-        {
-            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-            "items": [
-                {
-                    "description": "Zone [GND] on B.Cu, priority 0",
-                    "pos": {
-                        "x": 243.6876,
-                        "y": 107.0864
-                    },
-                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
-                },
-                {
-                    "description": "PTH pad 25 [GND] of JRaspberryPiZero1",
-                    "pos": {
-                        "x": 174.8536,
-                        "y": 68.326
-                    },
-                    "uuid": "1ce70e21-d384-4ce8-adcd-222ae85d6867"
+                    "uuid": "4a34d340-45c1-48e0-87dc-2157031a7666"
                 }
             ],
             "severity": "error",
@@ -188,7 +119,7 @@
                         "x": 149.4536,
                         "y": 70.866
                     },
-                    "uuid": "47dbec18-d907-4f33-afcd-15972d053364"
+                    "uuid": "5d75c95a-14de-4cbe-9226-563bed64b23a"
                 }
             ],
             "severity": "error",
@@ -206,35 +137,12 @@
                     "uuid": "00000000-0000-0000-0000-000060b8f5b1"
                 },
                 {
-                    "description": "PTH pad 30 [GND] of JRaspberryPiZero1",
+                    "description": "PTH pad 14 [GND] of JRaspberryPiZero1",
                     "pos": {
-                        "x": 179.9336,
+                        "x": 159.6136,
                         "y": 70.866
                     },
-                    "uuid": "49d36ffa-1271-412e-b95e-06329f75c25c"
-                }
-            ],
-            "severity": "error",
-            "type": "starved_thermal"
-        },
-        {
-            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-            "items": [
-                {
-                    "description": "Zone [GND] on B.Cu, priority 0",
-                    "pos": {
-                        "x": 243.6876,
-                        "y": 107.0864
-                    },
-                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
-                },
-                {
-                    "description": "PTH pad 34 [GND] of JRaspberryPiZero1",
-                    "pos": {
-                        "x": 185.0136,
-                        "y": 70.866
-                    },
-                    "uuid": "47b21a00-76cc-474c-84d1-c12949073303"
+                    "uuid": "eb58182a-44ff-45a6-967d-f35cbf7190fe"
                 }
             ],
             "severity": "error",
@@ -257,7 +165,30 @@
                         "x": 159.6136,
                         "y": 70.866
                     },
-                    "uuid": "4b82ccaf-110a-45fe-8d3b-2db78a6b814b"
+                    "uuid": "eb58182a-44ff-45a6-967d-f35cbf7190fe"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 243.6876,
+                        "y": 107.0864
+                    },
+                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
+                },
+                {
+                    "description": "PTH pad 20 [GND] of JRaspberryPiZero1",
+                    "pos": {
+                        "x": 167.2336,
+                        "y": 70.866
+                    },
+                    "uuid": "ac43c639-d9aa-44b4-b16a-9ebe3d654dd0"
                 }
             ],
             "severity": "error",
@@ -280,7 +211,30 @@
                         "x": 167.2336,
                         "y": 70.866
                     },
-                    "uuid": "aaffa57d-12f9-41ea-b698-793ef1604120"
+                    "uuid": "ac43c639-d9aa-44b4-b16a-9ebe3d654dd0"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 243.6876,
+                        "y": 107.0864
+                    },
+                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
+                },
+                {
+                    "description": "PTH pad 25 [GND] of JRaspberryPiZero1",
+                    "pos": {
+                        "x": 174.8536,
+                        "y": 68.326
+                    },
+                    "uuid": "5fa11390-8f62-49e9-9313-1e28b58a7311"
                 }
             ],
             "severity": "error",
@@ -303,7 +257,53 @@
                         "x": 174.8536,
                         "y": 68.326
                     },
-                    "uuid": "1ce70e21-d384-4ce8-adcd-222ae85d6867"
+                    "uuid": "5fa11390-8f62-49e9-9313-1e28b58a7311"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 243.6876,
+                        "y": 107.0864
+                    },
+                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
+                },
+                {
+                    "description": "PTH pad 30 [GND] of JRaspberryPiZero1",
+                    "pos": {
+                        "x": 179.9336,
+                        "y": 70.866
+                    },
+                    "uuid": "33d3733d-33f6-454a-aae5-c5e3f9b4de4e"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 243.6876,
+                        "y": 107.0864
+                    },
+                    "uuid": "00000000-0000-0000-0000-000060b8f5b1"
+                },
+                {
+                    "description": "PTH pad 34 [GND] of JRaspberryPiZero1",
+                    "pos": {
+                        "x": 185.0136,
+                        "y": 70.866
+                    },
+                    "uuid": "18183863-6a39-43a2-8e2d-7de3c3effbd4"
                 }
             ],
             "severity": "error",
@@ -326,7 +326,7 @@
                         "x": 185.0136,
                         "y": 70.866
                     },
-                    "uuid": "47b21a00-76cc-474c-84d1-c12949073303"
+                    "uuid": "18183863-6a39-43a2-8e2d-7de3c3effbd4"
                 }
             ],
             "severity": "error",
@@ -349,7 +349,7 @@
                         "x": 132.60324,
                         "y": 75.0152
                     },
-                    "uuid": "18013b64-824e-40e9-842e-d746ce9572f8"
+                    "uuid": "9f25feb4-d3bb-4ca8-84b6-01c475495ee1"
                 }
             ],
             "severity": "error",
@@ -364,7 +364,7 @@
                         "x": 167.56234,
                         "y": 81.9622
                     },
-                    "uuid": "e179ad5e-b50c-4512-b1fa-04c25aa7dd50"
+                    "uuid": "6ec839e0-c15d-4184-8131-36a20c04e2d6"
                 },
                 {
                     "description": "Pad 19 [Net-(U1-Pad2)] of U2 on F.Cu",
@@ -372,30 +372,7 @@
                         "x": 168.21234,
                         "y": 81.9622
                     },
-                    "uuid": "43d48093-7bfe-4ee2-a2c4-029e4fa47460"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 1 [GND] of U2 on F.Cu",
-                    "pos": {
-                        "x": 167.56234,
-                        "y": 87.8622
-                    },
-                    "uuid": "d44ca2dd-c216-4886-9e34-c2cdb55462cf"
-                },
-                {
-                    "description": "Pad 2 [/PiCLK] of U2 on F.Cu",
-                    "pos": {
-                        "x": 168.21234,
-                        "y": 87.8622
-                    },
-                    "uuid": "0156adf9-92d6-4df4-b6cc-d5d60c1fec6a"
+                    "uuid": "7828cce1-dbf1-48e9-bd36-aff91d46164c"
                 }
             ],
             "severity": "error",
@@ -410,7 +387,7 @@
                         "x": 135.72054,
                         "y": 87.913
                     },
-                    "uuid": "21e737d7-b0c7-456a-82f6-ce8ab7568033"
+                    "uuid": "28dc9964-1638-485f-ba45-c6d83610458f"
                 },
                 {
                     "description": "Pad 2 [Net-(U1-Pad2)] of U1 on F.Cu",
@@ -418,7 +395,7 @@
                         "x": 136.37054,
                         "y": 87.913
                     },
-                    "uuid": "36e6e4f8-9387-450c-82e3-3e185e3ac9ce"
+                    "uuid": "90881613-ffee-401c-83b8-892ac53930a0"
                 }
             ],
             "severity": "error",
@@ -433,7 +410,7 @@
                         "x": 136.37054,
                         "y": 87.913
                     },
-                    "uuid": "36e6e4f8-9387-450c-82e3-3e185e3ac9ce"
+                    "uuid": "90881613-ffee-401c-83b8-892ac53930a0"
                 },
                 {
                     "description": "Pad 3 [Net-(U1-Pad3)] of U1 on F.Cu",
@@ -441,7 +418,7 @@
                         "x": 137.02054,
                         "y": 87.913
                     },
-                    "uuid": "cc320d55-556c-41b4-8415-c1c623b9693f"
+                    "uuid": "09ee7785-7a7d-4d4d-a240-003178b98e0c"
                 }
             ],
             "severity": "error",
@@ -456,7 +433,7 @@
                         "x": 137.02054,
                         "y": 87.913
                     },
-                    "uuid": "cc320d55-556c-41b4-8415-c1c623b9693f"
+                    "uuid": "09ee7785-7a7d-4d4d-a240-003178b98e0c"
                 },
                 {
                     "description": "Pad 4 [/C1] of U1 on F.Cu",
@@ -464,7 +441,7 @@
                         "x": 137.67054,
                         "y": 87.913
                     },
-                    "uuid": "83859d10-5770-4f32-b184-f37cb1c98a49"
+                    "uuid": "d90681b7-d43a-4727-8d42-59d570993073"
                 }
             ],
             "severity": "error",
@@ -479,7 +456,7 @@
                         "x": 137.67054,
                         "y": 87.913
                     },
-                    "uuid": "83859d10-5770-4f32-b184-f37cb1c98a49"
+                    "uuid": "d90681b7-d43a-4727-8d42-59d570993073"
                 },
                 {
                     "description": "Pad 5 [/C3] of U1 on F.Cu",
@@ -487,7 +464,7 @@
                         "x": 138.32054,
                         "y": 87.913
                     },
-                    "uuid": "7ded44cb-6d1a-41f1-88ed-3b042580ef57"
+                    "uuid": "26f91fe8-a23f-42b3-b8b6-4b8bd9b9a6ff"
                 }
             ],
             "severity": "error",
@@ -502,7 +479,7 @@
                         "x": 138.32054,
                         "y": 87.913
                     },
-                    "uuid": "7ded44cb-6d1a-41f1-88ed-3b042580ef57"
+                    "uuid": "26f91fe8-a23f-42b3-b8b6-4b8bd9b9a6ff"
                 },
                 {
                     "description": "Pad 6 [Net-(JP1-Pad3)] of U1 on F.Cu",
@@ -510,7 +487,7 @@
                         "x": 138.97054,
                         "y": 87.913
                     },
-                    "uuid": "d4097a8e-c462-4a24-800b-989d6961d786"
+                    "uuid": "d366a6d8-31f6-4b1e-b4a2-bbb62d8a5a89"
                 }
             ],
             "severity": "error",
@@ -520,89 +497,20 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Pad 6 [Net-(JP1-Pad3)] of U1 on F.Cu",
+                    "description": "Pad 1 [GND] of U2 on F.Cu",
                     "pos": {
-                        "x": 138.97054,
-                        "y": 87.913
+                        "x": 167.56234,
+                        "y": 87.8622
                     },
-                    "uuid": "d4097a8e-c462-4a24-800b-989d6961d786"
+                    "uuid": "5b5545d3-9b13-4fbd-8d4f-e727ac772964"
                 },
                 {
-                    "description": "Pad 7 [GND] of U1 on F.Cu",
+                    "description": "Pad 2 [/PiCLK] of U2 on F.Cu",
                     "pos": {
-                        "x": 139.62054,
-                        "y": 87.913
+                        "x": 168.21234,
+                        "y": 87.8622
                     },
-                    "uuid": "1ee66385-588a-4d65-9a51-cb9242f910ee"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 8 [/PiCLK] of U1 on F.Cu",
-                    "pos": {
-                        "x": 139.62054,
-                        "y": 82.013
-                    },
-                    "uuid": "614948bf-dca4-4dda-875c-b43d8e52191c"
-                },
-                {
-                    "description": "Pad 9 [Net-(U1-Pad3)] of U1 on F.Cu",
-                    "pos": {
-                        "x": 138.97054,
-                        "y": 82.013
-                    },
-                    "uuid": "75ef0679-fa3d-41c8-a42e-c4ebb8782a5d"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 9 [Net-(U1-Pad3)] of U1 on F.Cu",
-                    "pos": {
-                        "x": 138.97054,
-                        "y": 82.013
-                    },
-                    "uuid": "75ef0679-fa3d-41c8-a42e-c4ebb8782a5d"
-                },
-                {
-                    "description": "Pad 10 [GND] of U1 on F.Cu",
-                    "pos": {
-                        "x": 138.32054,
-                        "y": 82.013
-                    },
-                    "uuid": "ed50e3dd-0e03-4680-93c8-075f805e6102"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 10 [GND] of U1 on F.Cu",
-                    "pos": {
-                        "x": 138.32054,
-                        "y": 82.013
-                    },
-                    "uuid": "ed50e3dd-0e03-4680-93c8-075f805e6102"
-                },
-                {
-                    "description": "Pad 11 [Net-(U1-Pad11)] of U1 on F.Cu",
-                    "pos": {
-                        "x": 137.67054,
-                        "y": 82.013
-                    },
-                    "uuid": "473c0ebc-f5da-4ba5-8ba7-731163530f97"
+                    "uuid": "894105e5-089c-4fb3-b349-1d23e8a97095"
                 }
             ],
             "severity": "error",
@@ -617,7 +525,7 @@
                         "x": 168.21234,
                         "y": 87.8622
                     },
-                    "uuid": "0156adf9-92d6-4df4-b6cc-d5d60c1fec6a"
+                    "uuid": "894105e5-089c-4fb3-b349-1d23e8a97095"
                 },
                 {
                     "description": "Pad 3 [/CSYNC] of U2 on F.Cu",
@@ -625,7 +533,7 @@
                         "x": 168.86234,
                         "y": 87.8622
                     },
-                    "uuid": "7b15f4c2-8028-4311-b591-e2be060efd26"
+                    "uuid": "a5037cae-9c7f-4190-bc53-83d1abbd05ff"
                 }
             ],
             "severity": "error",
@@ -640,7 +548,7 @@
                         "x": 168.86234,
                         "y": 87.8622
                     },
-                    "uuid": "7b15f4c2-8028-4311-b591-e2be060efd26"
+                    "uuid": "a5037cae-9c7f-4190-bc53-83d1abbd05ff"
                 },
                 {
                     "description": "Pad 4 [/R0] of U2 on F.Cu",
@@ -648,30 +556,7 @@
                         "x": 169.51234,
                         "y": 87.8622
                     },
-                    "uuid": "b0b382c3-4911-4f83-b9e9-9d59e4261cbd"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 11 [Net-(U1-Pad11)] of U1 on F.Cu",
-                    "pos": {
-                        "x": 137.67054,
-                        "y": 82.013
-                    },
-                    "uuid": "473c0ebc-f5da-4ba5-8ba7-731163530f97"
-                },
-                {
-                    "description": "Pad 12 [/PiCLK] of U1 on F.Cu",
-                    "pos": {
-                        "x": 137.02054,
-                        "y": 82.013
-                    },
-                    "uuid": "a3e4e535-a824-4789-8c8a-8a39b5fb3ed2"
+                    "uuid": "5ae2f82f-b327-482b-bd0a-86ee704856e5"
                 }
             ],
             "severity": "error",
@@ -686,7 +571,7 @@
                         "x": 169.51234,
                         "y": 87.8622
                     },
-                    "uuid": "b0b382c3-4911-4f83-b9e9-9d59e4261cbd"
+                    "uuid": "5ae2f82f-b327-482b-bd0a-86ee704856e5"
                 },
                 {
                     "description": "Pad 5 [/R1] of U2 on F.Cu",
@@ -694,7 +579,30 @@
                         "x": 170.16234,
                         "y": 87.8622
                     },
-                    "uuid": "93e642cb-1911-4136-a74f-c5789551d0ba"
+                    "uuid": "d0516a8e-fd53-478a-a311-655428ad07a7"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 6 [Net-(JP1-Pad3)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 138.97054,
+                        "y": 87.913
+                    },
+                    "uuid": "d366a6d8-31f6-4b1e-b4a2-bbb62d8a5a89"
+                },
+                {
+                    "description": "Pad 7 [GND] of U1 on F.Cu",
+                    "pos": {
+                        "x": 139.62054,
+                        "y": 87.913
+                    },
+                    "uuid": "35bb2dd1-f38c-499d-a0b5-f919e4636d88"
                 }
             ],
             "severity": "error",
@@ -709,7 +617,7 @@
                         "x": 170.16234,
                         "y": 87.8622
                     },
-                    "uuid": "93e642cb-1911-4136-a74f-c5789551d0ba"
+                    "uuid": "d0516a8e-fd53-478a-a311-655428ad07a7"
                 },
                 {
                     "description": "Pad 6 [/G3] of U2 on F.Cu",
@@ -717,191 +625,7 @@
                         "x": 170.81234,
                         "y": 87.8622
                     },
-                    "uuid": "6be91015-7ba4-48cd-bd78-2ab22d415188"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 12 [/PiCLK] of U1 on F.Cu",
-                    "pos": {
-                        "x": 137.02054,
-                        "y": 82.013
-                    },
-                    "uuid": "a3e4e535-a824-4789-8c8a-8a39b5fb3ed2"
-                },
-                {
-                    "description": "Pad 13 [Net-(JP1-Pad2)] of U1 on F.Cu",
-                    "pos": {
-                        "x": 136.37054,
-                        "y": 82.013
-                    },
-                    "uuid": "a63aad52-2334-4a08-889b-c1f2683cd145"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 13 [Net-(JP1-Pad2)] of U1 on F.Cu",
-                    "pos": {
-                        "x": 136.37054,
-                        "y": 82.013
-                    },
-                    "uuid": "a63aad52-2334-4a08-889b-c1f2683cd145"
-                },
-                {
-                    "description": "Pad 14 [+3V3] of U1 on F.Cu",
-                    "pos": {
-                        "x": 135.72054,
-                        "y": 82.013
-                    },
-                    "uuid": "e579274b-043b-486c-983f-940546924f32"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 1 [GND] of U3 on F.Cu",
-                    "pos": {
-                        "x": 180.89734,
-                        "y": 87.8622
-                    },
-                    "uuid": "6ef719e6-aa5b-4a80-85f6-ad740e4903e8"
-                },
-                {
-                    "description": "Pad 2 [+3V3] of U3 on F.Cu",
-                    "pos": {
-                        "x": 181.54734,
-                        "y": 87.8622
-                    },
-                    "uuid": "d4c2fbcb-ef69-40cf-a311-f6e123bb68a7"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 3 [+3V3] of U3 on F.Cu",
-                    "pos": {
-                        "x": 182.19734,
-                        "y": 87.8622
-                    },
-                    "uuid": "458b38a6-9851-408a-b243-980e063f5cdb"
-                },
-                {
-                    "description": "Pad 4 [/R2] of U3 on F.Cu",
-                    "pos": {
-                        "x": 182.84734,
-                        "y": 87.8622
-                    },
-                    "uuid": "de622c9a-bd4f-4720-b0aa-b8c163cdc053"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 6 [/G3] of U2 on F.Cu",
-                    "pos": {
-                        "x": 170.81234,
-                        "y": 87.8622
-                    },
-                    "uuid": "6be91015-7ba4-48cd-bd78-2ab22d415188"
-                },
-                {
-                    "description": "Pad 7 [/G2] of U2 on F.Cu",
-                    "pos": {
-                        "x": 171.46234,
-                        "y": 87.8622
-                    },
-                    "uuid": "596ba492-dd65-451d-b9b0-1270810ca51d"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 4 [/R2] of U3 on F.Cu",
-                    "pos": {
-                        "x": 182.84734,
-                        "y": 87.8622
-                    },
-                    "uuid": "de622c9a-bd4f-4720-b0aa-b8c163cdc053"
-                },
-                {
-                    "description": "Pad 5 [/R3] of U3 on F.Cu",
-                    "pos": {
-                        "x": 183.49734,
-                        "y": 87.8622
-                    },
-                    "uuid": "e2d79b9d-aa56-4688-a881-92f722772191"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 7 [/G2] of U2 on F.Cu",
-                    "pos": {
-                        "x": 171.46234,
-                        "y": 87.8622
-                    },
-                    "uuid": "596ba492-dd65-451d-b9b0-1270810ca51d"
-                },
-                {
-                    "description": "Pad 8 [/G1] of U2 on F.Cu",
-                    "pos": {
-                        "x": 172.11234,
-                        "y": 87.8622
-                    },
-                    "uuid": "0b5bbc80-db3e-475e-a5d8-46528713d750"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 8 [/G1] of U2 on F.Cu",
-                    "pos": {
-                        "x": 172.11234,
-                        "y": 87.8622
-                    },
-                    "uuid": "0b5bbc80-db3e-475e-a5d8-46528713d750"
-                },
-                {
-                    "description": "Pad 9 [/G0] of U2 on F.Cu",
-                    "pos": {
-                        "x": 172.76234,
-                        "y": 87.8622
-                    },
-                    "uuid": "82a418f7-aaf0-44a7-8947-a9a5d1b075d8"
+                    "uuid": "4b95103d-e300-428c-b7d3-31089a9ace77"
                 }
             ],
             "severity": "error",
@@ -916,7 +640,7 @@
                         "x": 167.56234,
                         "y": 87.8622
                     },
-                    "uuid": "e8e0c298-bc59-41df-b3e7-50bff0220805"
+                    "uuid": "7ce8e43b-e295-43c2-8801-defa856e0f6f"
                 },
                 {
                     "description": "Pad 2 [/PiCLK] of U2 on F.Cu",
@@ -924,7 +648,7 @@
                         "x": 168.21234,
                         "y": 87.8622
                     },
-                    "uuid": "0156adf9-92d6-4df4-b6cc-d5d60c1fec6a"
+                    "uuid": "894105e5-089c-4fb3-b349-1d23e8a97095"
                 }
             ],
             "severity": "error",
@@ -933,21 +657,228 @@
         {
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
+                {
+                    "description": "Pad 6 [/G3] of U2 on F.Cu",
+                    "pos": {
+                        "x": 170.81234,
+                        "y": 87.8622
+                    },
+                    "uuid": "4b95103d-e300-428c-b7d3-31089a9ace77"
+                },
+                {
+                    "description": "Pad 7 [/G2] of U2 on F.Cu",
+                    "pos": {
+                        "x": 171.46234,
+                        "y": 87.8622
+                    },
+                    "uuid": "0d8d1d59-2fab-482e-940d-8d03fa8de187"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 8 [/PiCLK] of U1 on F.Cu",
+                    "pos": {
+                        "x": 139.62054,
+                        "y": 82.013
+                    },
+                    "uuid": "aba64ebc-0649-4eb6-a9e8-7aa2a0204585"
+                },
+                {
+                    "description": "Pad 9 [Net-(U1-Pad3)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 138.97054,
+                        "y": 82.013
+                    },
+                    "uuid": "2f29d853-b553-4910-b8ba-a45de6258d9e"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 9 [Net-(U1-Pad3)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 138.97054,
+                        "y": 82.013
+                    },
+                    "uuid": "2f29d853-b553-4910-b8ba-a45de6258d9e"
+                },
+                {
+                    "description": "Pad 10 [GND] of U1 on F.Cu",
+                    "pos": {
+                        "x": 138.32054,
+                        "y": 82.013
+                    },
+                    "uuid": "6f0f0093-884a-4cc4-96c6-c4397b119e82"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 10 [GND] of U1 on F.Cu",
+                    "pos": {
+                        "x": 138.32054,
+                        "y": 82.013
+                    },
+                    "uuid": "6f0f0093-884a-4cc4-96c6-c4397b119e82"
+                },
+                {
+                    "description": "Pad 11 [Net-(U1-Pad11)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 137.67054,
+                        "y": 82.013
+                    },
+                    "uuid": "28a327ed-9d39-4c00-8492-94e9c9fab351"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 11 [Net-(U1-Pad11)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 137.67054,
+                        "y": 82.013
+                    },
+                    "uuid": "28a327ed-9d39-4c00-8492-94e9c9fab351"
+                },
+                {
+                    "description": "Pad 12 [/PiCLK] of U1 on F.Cu",
+                    "pos": {
+                        "x": 137.02054,
+                        "y": 82.013
+                    },
+                    "uuid": "3314ede9-7447-4e2c-ac14-c5ca073a5261"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 7 [/G2] of U2 on F.Cu",
+                    "pos": {
+                        "x": 171.46234,
+                        "y": 87.8622
+                    },
+                    "uuid": "0d8d1d59-2fab-482e-940d-8d03fa8de187"
+                },
+                {
+                    "description": "Pad 8 [/G1] of U2 on F.Cu",
+                    "pos": {
+                        "x": 172.11234,
+                        "y": 87.8622
+                    },
+                    "uuid": "2835ae4e-e577-44e3-8008-18aa17105f51"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 12 [/PiCLK] of U1 on F.Cu",
+                    "pos": {
+                        "x": 137.02054,
+                        "y": 82.013
+                    },
+                    "uuid": "3314ede9-7447-4e2c-ac14-c5ca073a5261"
+                },
+                {
+                    "description": "Pad 13 [Net-(JP1-Pad2)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 136.37054,
+                        "y": 82.013
+                    },
+                    "uuid": "8d4a2935-fb3b-49d4-874a-3fca17b5749f"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 13 [Net-(JP1-Pad2)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 136.37054,
+                        "y": 82.013
+                    },
+                    "uuid": "8d4a2935-fb3b-49d4-874a-3fca17b5749f"
+                },
+                {
+                    "description": "Pad 14 [+3V3] of U1 on F.Cu",
+                    "pos": {
+                        "x": 135.72054,
+                        "y": 82.013
+                    },
+                    "uuid": "c9092fab-c9a5-46d2-995f-993228fcea97"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 8 [/G1] of U2 on F.Cu",
+                    "pos": {
+                        "x": 172.11234,
+                        "y": 87.8622
+                    },
+                    "uuid": "2835ae4e-e577-44e3-8008-18aa17105f51"
+                },
                 {
                     "description": "Pad 9 [/G0] of U2 on F.Cu",
                     "pos": {
                         "x": 172.76234,
                         "y": 87.8622
                     },
-                    "uuid": "82a418f7-aaf0-44a7-8947-a9a5d1b075d8"
-                },
+                    "uuid": "3a8e3889-b538-4f44-8bf9-f2fd7780ae26"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
                 {
-                    "description": "Pad 10 [GND] of U2 on F.Cu",
+                    "description": "Pad 1 [GND] of U3 on F.Cu",
                     "pos": {
-                        "x": 173.41234,
+                        "x": 180.89734,
                         "y": 87.8622
                     },
-                    "uuid": "d7289fdc-1e8c-43f9-bc75-9173b3630967"
+                    "uuid": "33865c20-5662-4980-bdab-b9df7f959b64"
+                },
+                {
+                    "description": "Pad 2 [+3V3] of U3 on F.Cu",
+                    "pos": {
+                        "x": 181.54734,
+                        "y": 87.8622
+                    },
+                    "uuid": "dca63e97-7fa4-4c94-9f65-40fda99dc905"
                 }
             ],
             "severity": "error",
@@ -957,20 +888,20 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Pad 11 [Net-(U1-Pad11)] of U2 on F.Cu",
+                    "description": "Pad 3 [+3V3] of U3 on F.Cu",
                     "pos": {
-                        "x": 173.41234,
-                        "y": 81.9622
+                        "x": 182.19734,
+                        "y": 87.8622
                     },
-                    "uuid": "3551de9e-12c2-48eb-8ca4-33ced4729a14"
+                    "uuid": "647fa2a8-01c9-41de-8857-efac903e413d"
                 },
                 {
-                    "description": "Pad 12 [/PiG0] of U2 on F.Cu",
+                    "description": "Pad 4 [/R2] of U3 on F.Cu",
                     "pos": {
-                        "x": 172.76234,
-                        "y": 81.9622
+                        "x": 182.84734,
+                        "y": 87.8622
                     },
-                    "uuid": "86ae64c0-f518-4f41-98ff-dc510df16d9b"
+                    "uuid": "d5b864bf-75ff-4777-a2c4-b8f7036f5b6f"
                 }
             ],
             "severity": "error",
@@ -980,66 +911,20 @@
             "description": "Front solder mask aperture bridges items with different nets",
             "items": [
                 {
-                    "description": "Pad 12 [/PiG0] of U2 on F.Cu",
+                    "description": "Pad 4 [/R2] of U3 on F.Cu",
                     "pos": {
-                        "x": 172.76234,
-                        "y": 81.9622
+                        "x": 182.84734,
+                        "y": 87.8622
                     },
-                    "uuid": "86ae64c0-f518-4f41-98ff-dc510df16d9b"
+                    "uuid": "d5b864bf-75ff-4777-a2c4-b8f7036f5b6f"
                 },
                 {
-                    "description": "Pad 13 [/PiG1] of U2 on F.Cu",
+                    "description": "Pad 5 [/R3] of U3 on F.Cu",
                     "pos": {
-                        "x": 172.11234,
-                        "y": 81.9622
+                        "x": 183.49734,
+                        "y": 87.8622
                     },
-                    "uuid": "d3e19ac1-d0e5-40e3-b28a-6e9e07280be3"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 13 [/PiG1] of U2 on F.Cu",
-                    "pos": {
-                        "x": 172.11234,
-                        "y": 81.9622
-                    },
-                    "uuid": "d3e19ac1-d0e5-40e3-b28a-6e9e07280be3"
-                },
-                {
-                    "description": "Pad 14 [/PiG2] of U2 on F.Cu",
-                    "pos": {
-                        "x": 171.46234,
-                        "y": 81.9622
-                    },
-                    "uuid": "e1a8fbc6-fcc9-4c79-bd6f-f82cf9dabd4c"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 14 [/PiG2] of U2 on F.Cu",
-                    "pos": {
-                        "x": 171.46234,
-                        "y": 81.9622
-                    },
-                    "uuid": "e1a8fbc6-fcc9-4c79-bd6f-f82cf9dabd4c"
-                },
-                {
-                    "description": "Pad 15 [/PiG3] of U2 on F.Cu",
-                    "pos": {
-                        "x": 170.81234,
-                        "y": 81.9622
-                    },
-                    "uuid": "48db1d06-dbb0-4a15-92a4-71fb14ce9a51"
+                    "uuid": "d06bab35-6d0e-4627-9a7b-049ef154adc6"
                 }
             ],
             "severity": "error",
@@ -1054,7 +939,7 @@
                         "x": 183.49734,
                         "y": 87.8622
                     },
-                    "uuid": "e2d79b9d-aa56-4688-a881-92f722772191"
+                    "uuid": "d06bab35-6d0e-4627-9a7b-049ef154adc6"
                 },
                 {
                     "description": "Pad 6 [/B3] of U3 on F.Cu",
@@ -1062,7 +947,214 @@
                         "x": 184.14734,
                         "y": 87.8622
                     },
-                    "uuid": "840a9c95-3954-4673-807c-908a1e5e7020"
+                    "uuid": "c1d5999c-ca06-43ec-ae66-25d099a227b0"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 9 [/G0] of U2 on F.Cu",
+                    "pos": {
+                        "x": 172.76234,
+                        "y": 87.8622
+                    },
+                    "uuid": "3a8e3889-b538-4f44-8bf9-f2fd7780ae26"
+                },
+                {
+                    "description": "Pad 10 [GND] of U2 on F.Cu",
+                    "pos": {
+                        "x": 173.41234,
+                        "y": 87.8622
+                    },
+                    "uuid": "18a49363-1b00-49bf-ab0b-0e63485369e7"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 6 [/B3] of U3 on F.Cu",
+                    "pos": {
+                        "x": 184.14734,
+                        "y": 87.8622
+                    },
+                    "uuid": "c1d5999c-ca06-43ec-ae66-25d099a227b0"
+                },
+                {
+                    "description": "Pad 7 [/B2] of U3 on F.Cu",
+                    "pos": {
+                        "x": 184.79734,
+                        "y": 87.8622
+                    },
+                    "uuid": "67b1a697-ec2d-42ad-aac4-6680e532ef3e"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 7 [/B2] of U3 on F.Cu",
+                    "pos": {
+                        "x": 184.79734,
+                        "y": 87.8622
+                    },
+                    "uuid": "67b1a697-ec2d-42ad-aac4-6680e532ef3e"
+                },
+                {
+                    "description": "Pad 8 [/B1] of U3 on F.Cu",
+                    "pos": {
+                        "x": 185.44734,
+                        "y": 87.8622
+                    },
+                    "uuid": "750ed6d5-45c3-4693-8ed0-88689a52a98d"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 11 [Net-(U1-Pad11)] of U2 on F.Cu",
+                    "pos": {
+                        "x": 173.41234,
+                        "y": 81.9622
+                    },
+                    "uuid": "1d34affc-6ed4-4e59-ac15-a9112b0ee542"
+                },
+                {
+                    "description": "Pad 12 [/PiG0] of U2 on F.Cu",
+                    "pos": {
+                        "x": 172.76234,
+                        "y": 81.9622
+                    },
+                    "uuid": "9907d9fd-8119-42d0-a70c-e1ef65a750be"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 12 [/PiG0] of U2 on F.Cu",
+                    "pos": {
+                        "x": 172.76234,
+                        "y": 81.9622
+                    },
+                    "uuid": "9907d9fd-8119-42d0-a70c-e1ef65a750be"
+                },
+                {
+                    "description": "Pad 13 [/PiG1] of U2 on F.Cu",
+                    "pos": {
+                        "x": 172.11234,
+                        "y": 81.9622
+                    },
+                    "uuid": "23acf8ca-8af9-482d-9b2d-10c8fc91f3e2"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 8 [/B1] of U3 on F.Cu",
+                    "pos": {
+                        "x": 185.44734,
+                        "y": 87.8622
+                    },
+                    "uuid": "750ed6d5-45c3-4693-8ed0-88689a52a98d"
+                },
+                {
+                    "description": "Pad 9 [/B0] of U3 on F.Cu",
+                    "pos": {
+                        "x": 186.09734,
+                        "y": 87.8622
+                    },
+                    "uuid": "f0f7abaf-4a7d-4b4f-ae16-436f42307dfa"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 13 [/PiG1] of U2 on F.Cu",
+                    "pos": {
+                        "x": 172.11234,
+                        "y": 81.9622
+                    },
+                    "uuid": "23acf8ca-8af9-482d-9b2d-10c8fc91f3e2"
+                },
+                {
+                    "description": "Pad 14 [/PiG2] of U2 on F.Cu",
+                    "pos": {
+                        "x": 171.46234,
+                        "y": 81.9622
+                    },
+                    "uuid": "287be143-1f43-4425-90d4-bdf82da770c4"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 9 [/B0] of U3 on F.Cu",
+                    "pos": {
+                        "x": 186.09734,
+                        "y": 87.8622
+                    },
+                    "uuid": "f0f7abaf-4a7d-4b4f-ae16-436f42307dfa"
+                },
+                {
+                    "description": "Pad 10 [GND] of U3 on F.Cu",
+                    "pos": {
+                        "x": 186.74734,
+                        "y": 87.8622
+                    },
+                    "uuid": "ed0a400f-afb2-4a64-84f5-889c8ed3c3f7"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 14 [/PiG2] of U2 on F.Cu",
+                    "pos": {
+                        "x": 171.46234,
+                        "y": 81.9622
+                    },
+                    "uuid": "287be143-1f43-4425-90d4-bdf82da770c4"
+                },
+                {
+                    "description": "Pad 15 [/PiG3] of U2 on F.Cu",
+                    "pos": {
+                        "x": 170.81234,
+                        "y": 81.9622
+                    },
+                    "uuid": "3e3aac54-4efc-49c2-b401-18f1911f4c62"
                 }
             ],
             "severity": "error",
@@ -1077,7 +1169,7 @@
                         "x": 170.81234,
                         "y": 81.9622
                     },
-                    "uuid": "48db1d06-dbb0-4a15-92a4-71fb14ce9a51"
+                    "uuid": "3e3aac54-4efc-49c2-b401-18f1911f4c62"
                 },
                 {
                     "description": "Pad 16 [/PiR1] of U2 on F.Cu",
@@ -1085,30 +1177,7 @@
                         "x": 170.16234,
                         "y": 81.9622
                     },
-                    "uuid": "ce6317fa-8110-416f-8a41-3f2e7abab93f"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 6 [/B3] of U3 on F.Cu",
-                    "pos": {
-                        "x": 184.14734,
-                        "y": 87.8622
-                    },
-                    "uuid": "840a9c95-3954-4673-807c-908a1e5e7020"
-                },
-                {
-                    "description": "Pad 7 [/B2] of U3 on F.Cu",
-                    "pos": {
-                        "x": 184.79734,
-                        "y": 87.8622
-                    },
-                    "uuid": "acb683b8-a96f-4eca-a042-34c2774731b1"
+                    "uuid": "dfe52369-0b82-4cc7-971d-e5d571561dbb"
                 }
             ],
             "severity": "error",
@@ -1123,7 +1192,7 @@
                         "x": 170.16234,
                         "y": 81.9622
                     },
-                    "uuid": "ce6317fa-8110-416f-8a41-3f2e7abab93f"
+                    "uuid": "dfe52369-0b82-4cc7-971d-e5d571561dbb"
                 },
                 {
                     "description": "Pad 17 [/PiR0] of U2 on F.Cu",
@@ -1131,145 +1200,7 @@
                         "x": 169.51234,
                         "y": 81.9622
                     },
-                    "uuid": "e90da427-fa8f-4c2a-a6e1-36618f16fe47"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 17 [/PiR0] of U2 on F.Cu",
-                    "pos": {
-                        "x": 169.51234,
-                        "y": 81.9622
-                    },
-                    "uuid": "e90da427-fa8f-4c2a-a6e1-36618f16fe47"
-                },
-                {
-                    "description": "Pad 18 [/PiCSYNC] of U2 on F.Cu",
-                    "pos": {
-                        "x": 168.86234,
-                        "y": 81.9622
-                    },
-                    "uuid": "0c255f09-6407-4e9a-80e5-faf191727cab"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 7 [/B2] of U3 on F.Cu",
-                    "pos": {
-                        "x": 184.79734,
-                        "y": 87.8622
-                    },
-                    "uuid": "acb683b8-a96f-4eca-a042-34c2774731b1"
-                },
-                {
-                    "description": "Pad 8 [/B1] of U3 on F.Cu",
-                    "pos": {
-                        "x": 185.44734,
-                        "y": 87.8622
-                    },
-                    "uuid": "7079dd01-af9c-4bb6-8b68-f5c722f123f6"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 8 [/B1] of U3 on F.Cu",
-                    "pos": {
-                        "x": 185.44734,
-                        "y": 87.8622
-                    },
-                    "uuid": "7079dd01-af9c-4bb6-8b68-f5c722f123f6"
-                },
-                {
-                    "description": "Pad 9 [/B0] of U3 on F.Cu",
-                    "pos": {
-                        "x": 186.09734,
-                        "y": 87.8622
-                    },
-                    "uuid": "1f33b9fc-12db-4513-a37e-0a35a3b43748"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 18 [/PiCSYNC] of U2 on F.Cu",
-                    "pos": {
-                        "x": 168.86234,
-                        "y": 81.9622
-                    },
-                    "uuid": "0c255f09-6407-4e9a-80e5-faf191727cab"
-                },
-                {
-                    "description": "Pad 19 [Net-(U1-Pad2)] of U2 on F.Cu",
-                    "pos": {
-                        "x": 168.21234,
-                        "y": 81.9622
-                    },
-                    "uuid": "43d48093-7bfe-4ee2-a2c4-029e4fa47460"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 9 [/B0] of U3 on F.Cu",
-                    "pos": {
-                        "x": 186.09734,
-                        "y": 87.8622
-                    },
-                    "uuid": "1f33b9fc-12db-4513-a37e-0a35a3b43748"
-                },
-                {
-                    "description": "Pad 10 [GND] of U3 on F.Cu",
-                    "pos": {
-                        "x": 186.74734,
-                        "y": 87.8622
-                    },
-                    "uuid": "63579809-3b41-4867-8560-93effc73fbb5"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Pad 19 [Net-(U1-Pad2)] of U2 on F.Cu",
-                    "pos": {
-                        "x": 168.21234,
-                        "y": 81.9622
-                    },
-                    "uuid": "43d48093-7bfe-4ee2-a2c4-029e4fa47460"
-                },
-                {
-                    "description": "Pad 20 [+3V3] of U2 on F.Cu",
-                    "pos": {
-                        "x": 167.56234,
-                        "y": 81.9622
-                    },
-                    "uuid": "4ec0f749-3d2a-4182-be4b-2a71f6cbe685"
+                    "uuid": "dd692bda-d741-4b2a-b8b3-21c2c16966a1"
                 }
             ],
             "severity": "error",
@@ -1284,7 +1215,7 @@
                         "x": 186.74734,
                         "y": 81.9622
                     },
-                    "uuid": "a17e05da-e7fa-460b-898d-100a28504d4f"
+                    "uuid": "5dec2c4c-ef4a-4b41-9d45-19a97dda63c2"
                 },
                 {
                     "description": "Pad 12 [/PiB0] of U3 on F.Cu",
@@ -1292,7 +1223,7 @@
                         "x": 186.09734,
                         "y": 81.9622
                     },
-                    "uuid": "e18c8d02-8e38-48f4-ba22-f5295daecce9"
+                    "uuid": "5f5605d6-78a0-49c5-b247-cd86e33db5bb"
                 }
             ],
             "severity": "error",
@@ -1307,7 +1238,7 @@
                         "x": 186.09734,
                         "y": 81.9622
                     },
-                    "uuid": "e18c8d02-8e38-48f4-ba22-f5295daecce9"
+                    "uuid": "5f5605d6-78a0-49c5-b247-cd86e33db5bb"
                 },
                 {
                     "description": "Pad 13 [/PiB1] of U3 on F.Cu",
@@ -1315,7 +1246,7 @@
                         "x": 185.44734,
                         "y": 81.9622
                     },
-                    "uuid": "4180df28-f84f-4728-91bd-83678b5af4c5"
+                    "uuid": "bdde4df8-0b35-4e83-9eba-15013084c228"
                 }
             ],
             "severity": "error",
@@ -1330,7 +1261,7 @@
                         "x": 185.44734,
                         "y": 81.9622
                     },
-                    "uuid": "4180df28-f84f-4728-91bd-83678b5af4c5"
+                    "uuid": "bdde4df8-0b35-4e83-9eba-15013084c228"
                 },
                 {
                     "description": "Pad 14 [/PiB2] of U3 on F.Cu",
@@ -1338,7 +1269,7 @@
                         "x": 184.79734,
                         "y": 81.9622
                     },
-                    "uuid": "0072c57f-f844-4538-8e00-dd2ef8831af6"
+                    "uuid": "cb1fd6d5-7ff6-4fe2-bffd-3b3c8923bf73"
                 }
             ],
             "severity": "error",
@@ -1353,7 +1284,7 @@
                         "x": 184.79734,
                         "y": 81.9622
                     },
-                    "uuid": "0072c57f-f844-4538-8e00-dd2ef8831af6"
+                    "uuid": "cb1fd6d5-7ff6-4fe2-bffd-3b3c8923bf73"
                 },
                 {
                     "description": "Pad 15 [/PiB3] of U3 on F.Cu",
@@ -1361,7 +1292,7 @@
                         "x": 184.14734,
                         "y": 81.9622
                     },
-                    "uuid": "f3c5be97-0378-41f7-a21e-055511a2205d"
+                    "uuid": "fe110b67-05cf-4549-af95-7f5f584642e3"
                 }
             ],
             "severity": "error",
@@ -1376,7 +1307,7 @@
                         "x": 184.14734,
                         "y": 81.9622
                     },
-                    "uuid": "f3c5be97-0378-41f7-a21e-055511a2205d"
+                    "uuid": "fe110b67-05cf-4549-af95-7f5f584642e3"
                 },
                 {
                     "description": "Pad 16 [/PiR3] of U3 on F.Cu",
@@ -1384,7 +1315,7 @@
                         "x": 183.49734,
                         "y": 81.9622
                     },
-                    "uuid": "a0585dac-5b79-4865-ab6e-38044011cf2c"
+                    "uuid": "5d69f267-514b-4414-80fb-987126d5e2e2"
                 }
             ],
             "severity": "error",
@@ -1399,7 +1330,7 @@
                         "x": 183.49734,
                         "y": 81.9622
                     },
-                    "uuid": "a0585dac-5b79-4865-ab6e-38044011cf2c"
+                    "uuid": "5d69f267-514b-4414-80fb-987126d5e2e2"
                 },
                 {
                     "description": "Pad 17 [/PiR2] of U3 on F.Cu",
@@ -1407,7 +1338,7 @@
                         "x": 182.84734,
                         "y": 81.9622
                     },
-                    "uuid": "e6e0c23e-35bd-48bc-aebe-c7755900614a"
+                    "uuid": "74ce3efb-b080-40c0-a87b-079d233e88c1"
                 }
             ],
             "severity": "error",
@@ -1422,7 +1353,7 @@
                         "x": 182.84734,
                         "y": 81.9622
                     },
-                    "uuid": "e6e0c23e-35bd-48bc-aebe-c7755900614a"
+                    "uuid": "74ce3efb-b080-40c0-a87b-079d233e88c1"
                 },
                 {
                     "description": "Pad 18 [Net-(U3-Pad18)] of U3 on F.Cu",
@@ -1430,7 +1361,7 @@
                         "x": 182.19734,
                         "y": 81.9622
                     },
-                    "uuid": "eb19da6c-15f0-4559-b62b-07e29e357749"
+                    "uuid": "e0a7ba17-9fda-430b-8029-b7e1dcd25713"
                 }
             ],
             "severity": "error",
@@ -1445,7 +1376,7 @@
                         "x": 182.19734,
                         "y": 81.9622
                     },
-                    "uuid": "eb19da6c-15f0-4559-b62b-07e29e357749"
+                    "uuid": "e0a7ba17-9fda-430b-8029-b7e1dcd25713"
                 },
                 {
                     "description": "Pad 19 [Net-(U3-Pad19)] of U3 on F.Cu",
@@ -1453,7 +1384,7 @@
                         "x": 181.54734,
                         "y": 81.9622
                     },
-                    "uuid": "e536307e-5c86-4c04-8aad-d8068d3691cd"
+                    "uuid": "a1d4a0de-a7ee-4040-bdc3-0be8253e0ad7"
                 }
             ],
             "severity": "error",
@@ -1468,7 +1399,7 @@
                         "x": 181.54734,
                         "y": 81.9622
                     },
-                    "uuid": "e536307e-5c86-4c04-8aad-d8068d3691cd"
+                    "uuid": "a1d4a0de-a7ee-4040-bdc3-0be8253e0ad7"
                 },
                 {
                     "description": "Pad 20 [+3V3] of U3 on F.Cu",
@@ -1476,7 +1407,7 @@
                         "x": 180.89734,
                         "y": 81.9622
                     },
-                    "uuid": "0cbb4911-12e8-4358-8de2-0145a4ba3ed5"
+                    "uuid": "1afdacfa-db7d-45e7-9d7a-c0a6e79558f7"
                 }
             ],
             "severity": "error",
@@ -1491,7 +1422,7 @@
                         "x": 127.84324,
                         "y": 75.3402
                     },
-                    "uuid": "8ca6b6ae-04b4-4567-8c08-13837abad1e1"
+                    "uuid": "4b43bcab-a0d6-4836-a8bd-6cf67823e274"
                 },
                 {
                     "description": "Pad 2 [GND] of U4 on F.Cu",
@@ -1499,7 +1430,7 @@
                         "x": 128.79324,
                         "y": 75.3402
                     },
-                    "uuid": "269e7e03-66b1-4800-a992-d8409e978b75"
+                    "uuid": "b4f77456-1ae3-4d82-9f4f-98559527027d"
                 }
             ],
             "severity": "error",
@@ -1514,7 +1445,7 @@
                         "x": 128.79324,
                         "y": 75.3402
                     },
-                    "uuid": "269e7e03-66b1-4800-a992-d8409e978b75"
+                    "uuid": "b4f77456-1ae3-4d82-9f4f-98559527027d"
                 },
                 {
                     "description": "Pad 3 [+5V] of U4 on F.Cu",
@@ -1522,7 +1453,76 @@
                         "x": 129.74324,
                         "y": 75.3402
                     },
-                    "uuid": "97de8e47-d60e-4e54-a2b9-5131417ba711"
+                    "uuid": "ada70453-15e9-48cb-8f6f-54077de2a880"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 17 [/PiR0] of U2 on F.Cu",
+                    "pos": {
+                        "x": 169.51234,
+                        "y": 81.9622
+                    },
+                    "uuid": "dd692bda-d741-4b2a-b8b3-21c2c16966a1"
+                },
+                {
+                    "description": "Pad 18 [/PiCSYNC] of U2 on F.Cu",
+                    "pos": {
+                        "x": 168.86234,
+                        "y": 81.9622
+                    },
+                    "uuid": "7f664a8a-e74a-4b3b-8ccb-2fc759737f1f"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 18 [/PiCSYNC] of U2 on F.Cu",
+                    "pos": {
+                        "x": 168.86234,
+                        "y": 81.9622
+                    },
+                    "uuid": "7f664a8a-e74a-4b3b-8ccb-2fc759737f1f"
+                },
+                {
+                    "description": "Pad 19 [Net-(U1-Pad2)] of U2 on F.Cu",
+                    "pos": {
+                        "x": 168.21234,
+                        "y": 81.9622
+                    },
+                    "uuid": "7828cce1-dbf1-48e9-bd36-aff91d46164c"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Pad 19 [Net-(U1-Pad2)] of U2 on F.Cu",
+                    "pos": {
+                        "x": 168.21234,
+                        "y": 81.9622
+                    },
+                    "uuid": "7828cce1-dbf1-48e9-bd36-aff91d46164c"
+                },
+                {
+                    "description": "Pad 20 [+3V3] of U2 on F.Cu",
+                    "pos": {
+                        "x": 167.56234,
+                        "y": 81.9622
+                    },
+                    "uuid": "7737241a-891e-47ab-9600-321d81d34471"
                 }
             ],
             "severity": "error",
@@ -1537,7 +1537,7 @@
                         "x": 204.724,
                         "y": 104.4575
                     },
-                    "uuid": "dd879ab6-da75-457c-870e-2d97411e9d42"
+                    "uuid": "1d5ff074-b411-449a-8947-480decdccdb3"
                 }
             ],
             "severity": "warning",
@@ -1552,7 +1552,7 @@
                         "x": 138.46448,
                         "y": 105.44448
                     },
-                    "uuid": "5cd807e7-c23c-4619-9ba0-7876bb5de728"
+                    "uuid": "c566bec9-2311-412a-8d97-809900771e12"
                 }
             ],
             "severity": "warning",
@@ -1575,7 +1575,7 @@
                         "x": 110.45448,
                         "y": 107.08818
                     },
-                    "uuid": "385d932d-acba-4542-bf5b-c03a804a4f43"
+                    "uuid": "f00d0b7a-6c76-4057-a4f6-f45a857f5acc"
                 }
             ],
             "severity": "warning",
@@ -1598,7 +1598,7 @@
                         "x": 110.45448,
                         "y": 116.03818
                     },
-                    "uuid": "330856a0-08ce-43ae-bc2d-c750984ffdd4"
+                    "uuid": "aafc1166-58fc-4d90-84dd-d5af978ec0b9"
                 }
             ],
             "severity": "warning",
@@ -1621,7 +1621,7 @@
                         "x": 158.85448,
                         "y": 108.43818
                     },
-                    "uuid": "7174ca3e-96ae-4bd4-9435-857cf722d736"
+                    "uuid": "ab94573f-deeb-4c0d-9c75-9a6e00a46d22"
                 }
             ],
             "severity": "warning",
@@ -1644,7 +1644,7 @@
                         "x": 158.85448,
                         "y": 116.03818
                     },
-                    "uuid": "f6324f4d-4494-49eb-8fb8-3e26901d5630"
+                    "uuid": "a829576e-c58f-43f5-b3b9-0051f49fa4b4"
                 }
             ],
             "severity": "warning",
@@ -1667,7 +1667,7 @@
                         "x": 163.80448,
                         "y": 108.43818
                     },
-                    "uuid": "582d1a5e-de45-4bfc-a2c1-0489ef75f24d"
+                    "uuid": "f17af232-3894-4187-ad4c-32676d790c2d"
                 }
             ],
             "severity": "warning",
@@ -1690,7 +1690,7 @@
                         "x": 212.19448,
                         "y": 107.08818
                     },
-                    "uuid": "07b7acea-c652-456e-92da-e112d02fd168"
+                    "uuid": "103e494d-2de5-4b1d-8643-044428710237"
                 }
             ],
             "severity": "warning",
@@ -1713,7 +1713,7 @@
                         "x": 212.19448,
                         "y": 116.03818
                     },
-                    "uuid": "c5836640-4e25-41c0-9da7-1d4c1542f68c"
+                    "uuid": "e0325fb5-e11d-4d3a-8266-7922077f6444"
                 }
             ],
             "severity": "warning",
@@ -1968,7 +1968,7 @@
                         "x": 212.19448,
                         "y": 116.03818
                     },
-                    "uuid": "c5836640-4e25-41c0-9da7-1d4c1542f68c"
+                    "uuid": "e0325fb5-e11d-4d3a-8266-7922077f6444"
                 },
                 {
                     "description": "Zone [<no net>] on F.Mask, priority 0",

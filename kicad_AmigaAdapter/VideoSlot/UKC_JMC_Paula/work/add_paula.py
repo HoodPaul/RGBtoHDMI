@@ -77,8 +77,10 @@ header = pcb.FootprintLoad('/usr/share/kicad/footprints/Connector_PinHeader_2.54
 assert header
 header.SetReference('JPAULA1')
 header.SetValue('Paula Audio (R-G-G-L)')
-header.SetPosition(point(215.0, 95.0))
-header.SetOrientationDegrees(0)
+# Rev 6: turn the connector about the centre of its existing four-hole row.
+# Pin 1 moves to the bottom, retaining its Right-channel assignment.
+header.SetPosition(point(215.0, 102.62))
+header.SetOrientationDegrees(180)
 board.Add(header)
 header.Reference().SetVisible(False)
 header.Value().SetVisible(False)
@@ -97,8 +99,8 @@ def route(name, layer, points, width=0.5):
         board.Add(track)
 
 # Short, passive traces in the unused rear corner, away from video clocks.
-route('PAULA_R', pcb.F_Cu, [(207.04448, 112.18818), (207.04448, 101.0), (213.04448, 95.0), (215.0, 95.0)])
-route('PAULA_L', pcb.B_Cu, [(207.04448, 112.18818), (207.04448, 106.12), (210.54448, 102.62), (215.0, 102.62)])
+route('PAULA_R', pcb.F_Cu, [(207.04448, 112.18818), (207.04448, 106.12), (210.54448, 102.62), (215.0, 102.62)])
+route('PAULA_L', pcb.B_Cu, [(207.04448, 112.18818), (207.04448, 101.0), (213.04448, 95.0), (215.0, 95.0)])
 route('GND', pcb.F_Cu, [(215.0, 97.54), (215.0, 100.08)], 0.75)
 for y in (97.54, 100.08):
     route('GND', pcb.F_Cu, [(212.7, y), (215.0, y)], 0.75)
@@ -111,9 +113,9 @@ for y in (97.54, 100.08):
     via.SetNet(nets['GND'])
     board.Add(via)
 
-for y, label in ((95.0, 'R'), (97.54, 'G'), (100.08, 'G'), (102.62, 'L')):
-    text(label, 211.0, y, 1.0, angle=90)
-text('Paula Audio', 208.7, 98.81, 1.1, angle=90)
+for y, label in ((95.0, 'L'), (97.54, 'G'), (100.08, 'G'), (102.62, 'R')):
+    text(label, 218.0, y, 1.0, angle=270)
+text('Audio', 220.3, 98.81, 1.1, angle=270)
 
 # Update the approved silkscreen; only the left button footprint moves.
 right_button_label = next(d for d in board.GetDrawings() if isinstance(d, pcb.PCB_TEXT) and d.GetText() == 'Button' and d.GetPosition().x > pcb.FromMM(150))

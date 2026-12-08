@@ -67,6 +67,29 @@ introduced = [v for v in result['violations'] if issue_key(v) not in oldissues]
 assert not introduced, introduced
 assert not result['unconnected_items']
 
+header = next(f for f in modified.GetFootprints() if f.GetReference() == 'JPAULA1')
+assert header.GetOrientationDegrees() % 360 == 180
+expected_audio = {
+    '1': ('PAULA_R', 102.62), '2': ('GND', 100.08),
+    '3': ('GND', 97.54), '4': ('PAULA_L', 95.0),
+}
+for pad in header.Pads():
+    net, y = expected_audio[pad.GetNumber()]
+    assert pad.GetNetname() == net
+    assert xy(pad.GetPosition()) == (p.FromMM(215.0), p.FromMM(y))
+audio_caption = [d for d in modified.GetDrawings()
+                 if isinstance(d, p.PCB_TEXT) and d.GetText() == 'Audio']
+assert len(audio_caption) == 1
+assert audio_caption[0].GetTextAngle().AsDegrees() % 360 == 270
+assert not any(isinstance(d, p.PCB_TEXT) and d.GetText() == 'Paula Audio'
+               for d in modified.GetDrawings())
+for number, (net, y) in expected_audio.items():
+    label = {'PAULA_R': 'R', 'PAULA_L': 'L', 'GND': 'G'}[net]
+    assert any(isinstance(d, p.PCB_TEXT) and d.GetText() == label
+               and xy(d.GetPosition()) == (p.FromMM(218.0), p.FromMM(y))
+               and d.GetTextAngle().AsDegrees() % 360 == 270
+               for d in modified.GetDrawings())
+
 report = {
  'existing_footprints_with_fixed_position': len(oldfps)-1,
  'existing_pads_with_fixed_position': sum(len(list(f.Pads())) for f in original.GetFootprints())-2,
@@ -81,6 +104,12 @@ report = {
  'modified_drc_issues': len(result['violations']),
  'new_drc_issues': len(introduced),
  'unconnected_items': len(result['unconnected_items']),
+ 'audio_header': {
+     'rotation_deg': 180, 'points': 'left', 'caption': 'Audio',
+     'pad_row_x_mm': 215.0, 'centre_y_mm': 98.81,
+     'top_to_bottom': 'L G G R', 'square_pin_1': 'bottom, Right',
+     'pinout': {n: {'net': net, 'y_mm': y} for n, (net, y) in expected_audio.items()},
+ },
  'drc_by_type': dict(Counter(v['type'] for v in result['violations'])),
  'status': 'PROTOTYPE: existing upstream findings retained; no hardware testing performed'
 }
