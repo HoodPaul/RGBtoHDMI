@@ -1,7 +1,7 @@
 """Add a filtered Paula breakout and the requested button/silkscreen updates.
 
 Run with KiCad's system Python: /usr/bin/python3 work/add_paula.py
-Modified for Paul Hood on 2026-12-08. GPL-3.0, as the upstream project.
+Modified for Paul on 2026-12-08. GPL-3.0, as the upstream project.
 """
 from pathlib import Path
 import pcbnew as pcb

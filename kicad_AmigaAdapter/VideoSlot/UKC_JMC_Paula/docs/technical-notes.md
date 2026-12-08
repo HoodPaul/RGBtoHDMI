@@ -1,6 +1,6 @@
-# RGBtoHDMI Amiga Video Slot V1.1 with filtered Paula audio, Rev 5
+# Technical notes: RGBtoHDMI + Paula Audio, Rev 5
 
-Prepared for Paul Hood, 8 December 2026. Rev 5 supersedes Rev 4 by changing the printed audio caption to Paula Audio. The pinout and all electrical and mechanical features are unchanged from Rev 4.
+Modified for Paul, 8 December 2026. Rev 5 supersedes Rev 4 by changing the printed audio caption to Paula Audio. The pinout and all electrical and mechanical features are unchanged from Rev 4.
 
 The audio connector is now a right-angle 1 × 4 header with a vertical pad row and pins pointing right, opposite to the Denise jumper. It stays low on the board to keep the cable clear of the HDMI output. The UK Computing logo is at the bottom left, with the JMC logo at the top left. The separate UK Computing wording and revision/date caption have been removed. Both Denise labels use the same regular font style, size and stroke width. The credit reads **Based on work by hoglet67** and is now at the top centre. RPi/1 uses 1.0 mm regular lettering, the R/G/G/L labels are rotated 90° to match Paula Audio, the numbered pin legend is removed, and the U3 reference is aligned vertically with U2.
 
@@ -100,11 +100,15 @@ These are retained findings, not a clean whole-board DRC pass. The reports and a
 
 Before installing, check the unpowered bare board for continuity from header 1 to analogue contact 4, header 4 to analogue contact 3 and both middle pins to ground. Verify no L/R/G shorts. Then check cable pinout and module clearance. Test both stereo channels and listen for noise with the Pi operating before treating this as a proven revision.
 
+## Branding
+
+The UK Computing and JMC artwork is confined to the front silkscreen, with no pads or electrical connections. It identifies this independent modification. Original project credits, modification notices and the GPLv3 licence are retained; upstream endorsement is not claimed. Use branding that you own or have permission to use.
+
 ## Source and reproduction
 
 The editable PCB is RGBtoHDMI_V1.1_Paula.kicad_pcb, saved with KiCad 10.0.8. The GitHub design directory includes the original RGBtoHDMI board/schematic files, modification script, supplied logo artwork and conversion helper, verification script, DRC reports, preview and the project licence. The original upstream schematic is reference material and does **not** include JPAULA1; use the wiring table above for the new circuitry. Do not forward-annotate the unmodified legacy schematic into the modified PCB.
 
-The scripts expect the design directory's original/, work/ and output/ layout. Run the preparation and exports documented in work/rebuild.sh using the system Python with pcbnew available.
+Paths in this guide are relative to the board directory. The scripts expect its original/, work/ and output/ layout. Run the preparation and exports documented in work/rebuild.sh using the system Python with pcbnew available.
 
 Upstream RGBtoHDMI hardware attribution is preserved on the board. The board retains the credit Based on work by hoglet67. The revision is recorded in the files rather than a revision/date caption on the silkscreen. The change does not copy the AUDIOT PCB artwork or modify the AmiGUS card.
 
