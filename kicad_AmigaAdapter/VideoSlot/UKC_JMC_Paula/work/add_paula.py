@@ -1,4 +1,4 @@
-"""Add a filtered Paula breakout without moving any existing physical feature.
+"""Add a filtered Paula breakout and the requested button/silkscreen updates.
 
 Run with KiCad's system Python: /usr/bin/python3 work/add_paula.py
 Modified for Paul Hood on 2026-12-08. GPL-3.0, as the upstream project.
@@ -25,6 +25,32 @@ def text(label, x, y, size=1.0, layer=pcb.F_SilkS, angle=0):
     item.SetTextAngle(pcb.EDA_ANGLE(angle, pcb.DEGREES_T))
     board.Add(item)
     return item
+
+# Rev 4: align the two button pad rows, preserving the right connector.
+left_button = next(f for f in board.GetFootprints() if f.GetReference() == 'JButton2')
+right_button = next(f for f in board.GetFootprints() if f.GetReference() == 'JButton1')
+old_signal = next(p for p in left_button.Pads() if p.GetNumber() == '2').GetPosition()
+old_signal = pcb.VECTOR2I(old_signal.x, old_signal.y)
+delta_y = min(p.GetPosition().y for p in right_button.Pads()) - min(p.GetPosition().y for p in left_button.Pads())
+assert delta_y == pcb.FromMM(0.86868)
+left_button.Move(pcb.VECTOR2I(0, delta_y))
+new_signal = next(p for p in left_button.Pads() if p.GetNumber() == '2').GetPosition()
+attached = [t for t in board.GetTracks() if not isinstance(t, pcb.PCB_VIA) and (t.GetStart() == old_signal or t.GetEnd() == old_signal)]
+assert len(attached) == 1
+old_stub = attached[0]
+anchor = old_stub.GetEnd() if old_stub.GetStart() == old_signal else old_stub.GetStart()
+assert anchor == point(122.9614, 66.7512)
+stub_net, stub_width, stub_layer = old_stub.GetNet(), old_stub.GetWidth(), old_stub.GetLayer()
+board.Remove(old_stub)
+bend = pcb.VECTOR2I(anchor.x - delta_y, new_signal.y)
+for a, b in ((new_signal, bend), (bend, anchor)):
+    segment = pcb.PCB_TRACK(board)
+    segment.SetStart(a)
+    segment.SetEnd(b)
+    segment.SetWidth(stub_width)
+    segment.SetLayer(stub_layer)
+    segment.SetNet(stub_net)
+    board.Add(segment)
 
 nets = {'GND': board.FindNet('GND')}
 for name in ('PAULA_L', 'PAULA_R'):
@@ -86,11 +112,11 @@ for y in (97.54, 100.08):
     board.Add(via)
 
 for y, label in ((95.0, 'R'), (97.54, 'G'), (100.08, 'G'), (102.62, 'L')):
-    text(label, 211.0, y, 1.0)
+    text(label, 211.0, y, 1.0, angle=90)
 text('PAULA OUT', 208.7, 98.81, 1.1, angle=90)
-text('1:R  2:G  3:G  4:L', 224.0, 105.2, 1.0)
 
-# Update the approved silkscreen; all physical components stay put.
+# Update the approved silkscreen; only the left button footprint moves.
+right_button_label = next(d for d in board.GetDrawings() if isinstance(d, pcb.PCB_TEXT) and d.GetText() == 'Button' and d.GetPosition().x > pcb.FromMM(150))
 for drawing in list(board.GetDrawings()):
     if isinstance(drawing, pcb.PCB_TEXT) and drawing.GetText().startswith('Adapter board for'):
         board.Remove(drawing)
@@ -100,7 +126,18 @@ for drawing in list(board.GetDrawings()):
         drawing.SetItalic(False)
         drawing.SetTextSize(point(1.2, 1.2))
         drawing.SetTextThickness(pcb.FromMM(0.15))
-text('RGBtoHDMI V1.1 + Paula\nBased on work by hoglet67', 223.0, 83.5, 1.0)
+    elif isinstance(drawing, pcb.PCB_TEXT) and drawing.GetText().startswith('RPi'):
+        drawing.SetFont(None)
+        drawing.SetBold(False)
+        drawing.SetItalic(False)
+        drawing.SetTextSize(point(1.0, 1.0))
+        drawing.SetTextThickness(pcb.FromMM(0.15))
+    elif isinstance(drawing, pcb.PCB_TEXT) and drawing.GetText() == 'Button' and drawing.GetPosition().x < pcb.FromMM(150):
+        drawing.SetPosition(pcb.VECTOR2I(drawing.GetPosition().x, right_button_label.GetPosition().y))
+u2 = next(f for f in board.GetFootprints() if f.GetReference() == 'U2')
+u3 = next(f for f in board.GetFootprints() if f.GetReference() == 'U3')
+u3.Reference().SetPosition(pcb.VECTOR2I(u3.Reference().GetPosition().x, u2.Reference().GetPosition().y))
+text('RGBtoHDMI V1.1 + Paula\nBased on work by hoglet67', 168.5, 62.5, 1.0)
 add_logo(board, ROOT/'assets/uk-computing.png', 'LOGO_UKC', 104.5, 96.0, 20.0)
 add_logo(board, ROOT/'assets/jmc.png', 'LOGO_JMC', 104.5, 62.6, 20.0)
 pcb.SaveBoard(str(OUT / 'RGBtoHDMI_V1.1_Paula.kicad_pcb'), board)

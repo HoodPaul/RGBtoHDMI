@@ -1,4 +1,4 @@
-"""Check the original physical features and compare DRC against the baseline."""
+"""Check the approved button move and retained layout against the baseline."""
 from pathlib import Path
 from collections import Counter
 import json, pcbnew as p
@@ -11,8 +11,9 @@ def xy(v): return v.x, v.y
 def shape(s):
     return s.GetShape(), xy(s.GetStart()), xy(s.GetEnd()), s.GetWidth(), s.GetLayer()
 def footprint_key(f): return f.GetReference(), xy(f.GetPosition())
-def pad_geometry(pad):
-    return (xy(pad.GetPosition()), xy(pad.GetSize()), xy(pad.GetDrillSize()),
+def pad_geometry(pad, shifted_y=0):
+    position = (pad.GetPosition().x, pad.GetPosition().y - shifted_y)
+    return (position, xy(pad.GetSize()), xy(pad.GetDrillSize()),
             pad.GetShape(), pad.GetDrillShape(), pad.GetAttribute(),
             pad.GetOrientationDegrees(), pad.GetLayerSet().FmtBin(),
             pad.GetLocalSolderMaskMargin(), pad.GetLocalClearance())
@@ -26,13 +27,15 @@ oldfps = {footprint_key(f):f for f in original.GetFootprints()}
 newfps = {footprint_key(f):f for f in modified.GetFootprints()}
 net_changes = []
 for k, old in oldfps.items():
-    assert k in newfps, ('Moved or removed original footprint', k)
-    new = newfps[k]
+    shifted_y = p.FromMM(0.86868) if k[0] == 'JButton2' else 0
+    expected_key = (k[0], (k[1][0], k[1][1] + shifted_y))
+    assert expected_key in newfps, ('Unexpected footprint move or removal', k)
+    new = newfps[expected_key]
     assert old.GetOrientationDegrees() == new.GetOrientationDegrees()
     assert old.GetLayer() == new.GetLayer()
     assert old.GetValue() == new.GetValue()
     oldpads = {pad_geometry(pad):pad for pad in old.Pads()}
-    newpads = {pad_geometry(pad):pad for pad in new.Pads()}
+    newpads = {pad_geometry(pad, shifted_y):pad for pad in new.Pads()}
     assert oldpads.keys() == newpads.keys(), ('Changed original pad geometry', k)
     for g, pad in oldpads.items():
         target = newpads[g]
@@ -43,7 +46,13 @@ assert sorted((c[2],c[4],c[5]) for c in net_changes) == [('3','A3','PAULA_L'),('
 assert all(c[0]=='J1' and c[1][0]==p.FromMM(207.04448) and not c[3] for c in net_changes)
 oldtracks = Counter(track(t) for t in original.GetTracks())
 newtracks = Counter(track(t) for t in modified.GetTracks())
-assert not (oldtracks-newtracks), 'Removed or changed original track or via'
+stub_points = {(p.FromMM(119.2911),p.FromMM(66.7512)), (p.FromMM(122.9614),p.FromMM(66.7512))}
+old_stubs = [t for t in original.GetTracks() if not isinstance(t,p.PCB_VIA) and {xy(t.GetStart()),xy(t.GetEnd())} == stub_points]
+assert len(old_stubs) == 1
+assert oldtracks-newtracks == Counter([track(old_stubs[0])]), 'Unexpected original track change'
+left = next(f for f in modified.GetFootprints() if f.GetReference() == 'JButton2')
+right = next(f for f in modified.GetFootprints() if f.GetReference() == 'JButton1')
+assert sorted(pad.GetPosition().y for pad in left.Pads()) == sorted(pad.GetPosition().y for pad in right.Pads())
 oldedges = Counter(shape(d) for d in original.GetDrawings() if isinstance(d,p.PCB_SHAPE) and d.GetLayer()==p.Edge_Cuts)
 newedges = Counter(shape(d) for d in modified.GetDrawings() if isinstance(d,p.PCB_SHAPE) and d.GetLayer()==p.Edge_Cuts)
 assert oldedges == newedges, 'Changed board outline'
@@ -59,9 +68,10 @@ assert not introduced, introduced
 assert not result['unconnected_items']
 
 report = {
- 'existing_footprints_preserved': len(oldfps),
- 'existing_pads_preserved': sum(len(list(f.Pads())) for f in original.GetFootprints()),
- 'existing_tracks_and_vias_preserved': sum(oldtracks.values()),
+ 'existing_footprints_with_fixed_position': len(oldfps)-1,
+ 'existing_pads_with_fixed_position': sum(len(list(f.Pads())) for f in original.GetFootprints())-2,
+ 'existing_tracks_and_vias_preserved': sum((oldtracks & newtracks).values()),
+ 'approved_button_move': {'reference':'JButton2','down_mm':0.86868,'pad_rows_align_with':'JButton1','replacement_signal_track_segments':2},
  'existing_outline_segments_preserved': sum(oldedges.values()),
  'board_thickness_mm': p.ToMM(modified.GetDesignSettings().GetBoardThickness()),
  'only_original_electrical_changes': net_changes,

@@ -1,7 +1,13 @@
 {
-  "existing_footprints_preserved": 16,
-  "existing_pads_preserved": 190,
-  "existing_tracks_and_vias_preserved": 416,
+  "existing_footprints_with_fixed_position": 15,
+  "existing_pads_with_fixed_position": 188,
+  "existing_tracks_and_vias_preserved": 415,
+  "approved_button_move": {
+    "reference": "JButton2",
+    "down_mm": 0.86868,
+    "pad_rows_align_with": "JButton1",
+    "replacement_signal_track_segments": 2
+  },
   "existing_outline_segments_preserved": 12,
   "board_thickness_mm": 1.6,
   "only_original_electrical_changes": [
@@ -33,7 +39,7 @@
     "LOGO_UKC",
     "LOGO_JMC"
   ],
-  "added_tracks_and_vias": 11,
+  "added_tracks_and_vias": 13,
   "baseline_refilled_drc_issues": 91,
   "modified_drc_issues": 91,
   "new_drc_issues": 0,

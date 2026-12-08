@@ -17,7 +17,7 @@
     "schematic_git_blob_sha1": "8cb56af705ec3ae9858b9fba82925c1813723168",
     "audiot_zip_git_blob_sha1": "7b73522e9917090fe4e2dcf865af2b29440b2036"
   },
-  "revision": 3,
+  "revision": 4,
   "fork": "https://github.com/HoodPaul/RGBtoHDMI",
-  "description": "Front silkscreen revision: UK Computing logo bottom left; JMC logo top left; matching regular Denise labels; remove standalone UK Computing wording and revision/date caption. Electrical layout unchanged from Rev 2."
+  "description": "Align left button header down by 0.86868 mm with a local signal-stub reroute. Reduce RPi/1 font, rotate Paula pin labels, remove numbered legend, align U3 silk and move title/credit to top centre. No rear artwork."
 }
