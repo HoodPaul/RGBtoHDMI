@@ -1,8 +1,8 @@
-# RGBtoHDMI Amiga Video Slot V1.1 with filtered Paula audio, Rev 2
+# RGBtoHDMI Amiga Video Slot V1.1 with filtered Paula audio, Rev 3
 
-Prepared for Paul Hood, 8 December 2026. Rev 2 supersedes the first prototype layout.
+Prepared for Paul Hood, 8 December 2026. Rev 3 supersedes Rev 2 with front-silkscreen changes only.
 
-The audio connector is now a right-angle 1 × 4 header with a vertical pad row and pins pointing right, opposite to the Denise jumper. It stays low on the board to keep the cable clear of the HDMI output. UK Computing and JMC artwork has been added to the left and right respectively. The credit reads **Based on work by hoglet67**.
+The audio connector is now a right-angle 1 × 4 header with a vertical pad row and pins pointing right, opposite to the Denise jumper. It stays low on the board to keep the cable clear of the HDMI output. The UK Computing logo is at the bottom left, with the JMC logo at the top left. The separate UK Computing wording and revision/date caption have been removed. Both Denise labels use the same regular font style, size and stroke width. The credit reads **Based on work by hoglet67**.
 
 **Status: prototype fabrication files.** The new audio connections pass the comparison against the original layout, with no additional DRC findings and no unrouted connections. The original design's findings in current KiCad remain. This board has not been manufactured, fitted or tested for audio noise. Check the new header against your fitted module before ordering.
 
@@ -52,7 +52,7 @@ The short traces, existing ground pours and local ground stitching aim to limit 
 
 ## JLCPCB upload and ordering
 
-Upload **RGBtoHDMI_Paula_Rev2_Gerbers_PROTOTYPE.zip** directly. It contains both copper layers, both solder masks, both silkscreens, paste layers, the outline, a Gerber job file and metric Excellon drill files. The empty NPTH file is intentional: the upstream mounting holes are plated, and that has been preserved.
+Upload **RGBtoHDMI_Paula_Rev3_Gerbers_PROTOTYPE.zip** directly. It contains both copper layers, both solder masks, both silkscreens, paste layers, the outline, a Gerber job file and metric Excellon drill files. The empty NPTH file is intentional: the upstream mounting holes are plated, and that has been preserved.
 
 | Setting | Value / instruction |
 |---|---|
@@ -97,7 +97,7 @@ The editable PCB is RGBtoHDMI_V1.1_Paula.kicad_pcb, saved with KiCad 10.0.8. The
 
 The scripts expect the design directory's original/, work/ and output/ layout. Run the preparation and exports documented in work/rebuild.sh using the system Python with pcbnew available.
 
-Upstream RGBtoHDMI hardware attribution is preserved on the board. This modified revision is marked UKC / JMC Rev 2 2026-12. The change does not copy the AUDIOT PCB artwork or modify the AmiGUS card.
+Upstream RGBtoHDMI hardware attribution is preserved on the board. The board retains the credit Based on work by hoglet67. The revision is recorded in the files rather than a revision/date caption on the silkscreen. The change does not copy the AUDIOT PCB artwork or modify the AmiGUS card.
 
 Sources checked on 8 December 2026:
 
@@ -113,6 +113,6 @@ Licence: GNU GPL version 3, as supplied by the RGBtoHDMI repository. See the rep
 
 ## Revision and contributor credit
 
-Rev 2 rotates the added audio connector by 90° and uses the right-angle footprint with its outlet pointing opposite to the Denise jumper. It also updates the silkscreen credit and adds the supplied UK Computing and JMC marks. These branding changes do not imply endorsement by the upstream project.
+Rev 2 introduced the low-mounted right-angle Paula connector, pointing opposite to the Denise jumper. Rev 3 changes only the front silkscreen: UK Computing logo at the bottom left, JMC logo at the top left, no separate UK Computing wording, regular matching Denise labels, and no UKC / JMC revision/date caption. The hoglet67 credit remains. Copper, masks, paste, back silkscreen, outline and drills match Rev 2 in geometry; see output/rev3-silkscreen-check.json.
 
-The base board is the V1.1 video-slot adapter in hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)’s V1.1 updates. All original project history and the repository licence are retained in [HoodPaul/RGBtoHDMI](https://github.com/HoodPaul/RGBtoHDMI). The changes are stored separately from the untouched upstream V1 directory under kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula.
+The base board is the V1.1 video-slot adapter in hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)'s V1.1 updates. All original project history and the repository licence are retained in [HoodPaul/RGBtoHDMI](https://github.com/HoodPaul/RGBtoHDMI). The changes are stored separately from the untouched upstream V1 directory under kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula.

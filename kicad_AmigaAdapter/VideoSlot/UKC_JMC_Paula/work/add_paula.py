@@ -90,13 +90,18 @@ for y, label in ((95.0, 'R'), (97.54, 'G'), (100.08, 'G'), (102.62, 'L')):
 text('PAULA OUT', 208.7, 98.81, 1.1, angle=90)
 text('1:R  2:G  3:G  4:L', 224.0, 105.2, 1.0)
 
-# Replace the upstream title text only; all original physical components stay put.
+# Update the approved silkscreen; all physical components stay put.
 for drawing in list(board.GetDrawings()):
     if isinstance(drawing, pcb.PCB_TEXT) and drawing.GetText().startswith('Adapter board for'):
         board.Remove(drawing)
-text('RGBtoHDMI V1.1 + Paula\nBased on work by hoglet67\nUKC / JMC Rev 2 2026-12', 223.0, 83.5, 1.0)
-add_logo(board, ROOT/'assets/uk-computing.png', 'LOGO_UKC', 104.5, 83.5, 20.0)
-text('UK COMPUTING', 104.5, 94.6, 1.1)
-add_logo(board, ROOT/'assets/jmc.png', 'LOGO_JMC', 224.0, 74.0, 23.0)
+    elif isinstance(drawing, pcb.PCB_TEXT) and 'Denise' in drawing.GetText():
+        drawing.SetFont(None)
+        drawing.SetBold(False)
+        drawing.SetItalic(False)
+        drawing.SetTextSize(point(1.2, 1.2))
+        drawing.SetTextThickness(pcb.FromMM(0.15))
+text('RGBtoHDMI V1.1 + Paula\nBased on work by hoglet67', 223.0, 83.5, 1.0)
+add_logo(board, ROOT/'assets/uk-computing.png', 'LOGO_UKC', 104.5, 96.0, 20.0)
+add_logo(board, ROOT/'assets/jmc.png', 'LOGO_JMC', 104.5, 62.6, 20.0)
 pcb.SaveBoard(str(OUT / 'RGBtoHDMI_V1.1_Paula.kicad_pcb'), board)
 print('Saved', OUT / 'RGBtoHDMI_V1.1_Paula.kicad_pcb')
