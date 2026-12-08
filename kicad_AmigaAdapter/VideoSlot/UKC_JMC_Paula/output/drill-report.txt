@@ -1,0 +1,25 @@
+Drill report for RGBtoHDMI_V1.1_Paula.kicad_pcb
+Created on 2026-12-08T10:53:28
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'RGBtoHDMI_V1.1_Paula-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.400mm  0.0157"  (53 holes))
+    T2  0.800mm  0.0315"  (18 holes))
+    T3  1.000mm  0.0394"  (51 holes))
+    T4  3.200mm  0.1260"  (2 holes))
+
+    Total plated holes count 124
+
+
+Drill file 'RGBtoHDMI_V1.1_Paula-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+
+    Total unplated holes count 0

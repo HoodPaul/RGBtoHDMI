@@ -1,0 +1,118 @@
+# RGBtoHDMI Amiga Video Slot V1.1 with filtered Paula audio, Rev 2
+
+Prepared for Paul Hood, 8 December 2026. Rev 2 supersedes the first prototype layout.
+
+The audio connector is now a right-angle 1 × 4 header with a vertical pad row and pins pointing right, opposite to the Denise jumper. It stays low on the board to keep the cable clear of the HDMI output. UK Computing and JMC artwork has been added to the left and right respectively. The credit reads **Based on work by hoglet67**.
+
+**Status: prototype fabrication files.** The new audio connections pass the comparison against the original layout, with no additional DRC findings and no unrouted connections. The original design's findings in current KiCad remain. This board has not been manufactured, fitted or tested for audio noise. Check the new header against your fitted module before ordering.
+
+## What changed
+
+A single right-angle 4-pin, 2.54 mm through-hole header, JPAULA1, has been added in the unused rear area of the RGBtoHDMI card. Two short 0.50 mm tracks carry the existing filtered stereo audio from the analogue video-slot bank. Both middle pins are ground, joined by 0.75 mm copper and connected to the existing ground pours with two new 0.80/0.40 mm stitching vias. Both branding footprints contain silkscreen only and have no electrical connections.
+
+All 16 original footprints, 190 existing pads, 416 existing tracks/vias, 12 outline segments, mounting holes and the Raspberry Pi connector retain their original positions and dimensions. Board thickness remains 1.6 mm. No original signal track has been rerouted. The ground zones have been refilled with KiCad 10.0.8.
+
+The physical card-edge geometry is unchanged. Only the two newly used analogue contacts have been renamed logically from 3/4 to A3/A4 in the editable PCB, because the original footprint uses the same 1–36 numbering for both connector banks. This prevents confusion with the separate digital R1/R2 contacts.
+
+## Connection to AmiGUS
+
+This is an analogue **Paula output** from the RGBtoHDMI card, intended to connect to the **AMIGA INPUT / J2** on AmiGUS. It does not inject audio into HDMI.
+
+Viewed from the component side, with the edge fingers down and rear bracket holes at the right, the new header reads **R G G L** from top to bottom. The square pad is pin 1, R, at the top of the new vertical row.
+
+| New header pin | Signal | Source on video slot | Destination on AmiGUS V13 |
+|---|---|---|---|
+| 1, square pad | Right | Original analogue bank, contact 4; front copper | J2 pin 1, AUD_AMI_IN_R |
+| 2 | Ground | Existing common ground planes | J2 pin 2 |
+| 3 | Ground | Existing common ground planes | J2 pin 3 |
+| 4 | Left | Original analogue bank, contact 3; back copper | J2 pin 4, AUD_AMI_IN_L |
+
+The pin numbers above have been checked against the published AmiGUS V13 schematic and current AUDIOT Gerbers. The photographed AUDIOT appears to show L at its square-pad end, whereas the current published Gerbers and AmiGUS schematic put R on pin 1. Therefore **check the channel markings and cable continuity on your actual card rather than relying on the photograph or cable colours**. A cable that swaps the outer pins swaps left and right.
+
+The extension-bank raw audio contacts 33 and 35 are deliberately unused. The selected filtered outputs match the published AUDIOT signal sources and preserve the Amiga's normal output filtering and software control. No extra capacitors, resistors or filters have been inserted into the audio path.
+
+## Header position and clearance
+
+JPAULA1 is on the front / component side. Pin centres in the KiCad coordinate system are:
+
+| Pin | X (mm) | Y (mm) |
+|---|---:|---:|
+| 1, R | 215.00 | 95.00 |
+| 2, G | 215.00 | 97.54 |
+| 3, G | 215.00 | 100.08 |
+| 4, L | 215.00 | 102.62 |
+
+The footprint is KiCad’s standard right-angle 1 × 4 header, with 6 mm horizontal pins, 1.00 mm finished drill and 1.70 mm pads. The body and pin tips point right on the component side. The connector outline extends approximately to X = 225.15 mm, clear of the original rear mounting holes. It is outside the expected standard Raspberry Pi Zero board envelope. The standard right-angle header body is represented on the silkscreen. No dimensions have been supplied for another plug-in module or the installed mating cable plug, so those final clearances require a physical check. A 1:1 print from KiCad is useful for this check; the PNG preview is not to scale.
+
+## Audio wiring
+
+Use a short cable. Prefer two twisted pairs, Left with its adjacent ground and Right with its adjacent ground. Keep the cable clear of the Pi, clock circuits, switch-mode supplies and power wiring. Both ground pins are common, as on the AmiGUS input. Do not connect either signal pin to a power rail or a Raspberry Pi GPIO pin.
+
+The short traces, existing ground pours and local ground stitching aim to limit pickup. Actual noise, channel separation and frequency response have not been measured. No claim of an audible improvement over AUDIOT is made.
+
+## JLCPCB upload and ordering
+
+Upload **RGBtoHDMI_Paula_Rev2_Gerbers_PROTOTYPE.zip** directly. It contains both copper layers, both solder masks, both silkscreens, paste layers, the outline, a Gerber job file and metric Excellon drill files. The empty NPTH file is intentional: the upstream mounting holes are plated, and that has been preserved.
+
+| Setting | Value / instruction |
+|---|---|
+| Board type | Single PCB, FR-4 |
+| Layers | 2 |
+| Thickness | 1.6 mm, matching the original |
+| Copper | 1 oz |
+| Nominal outline bounding box | 152.01646 × 57.57418 mm, unchanged |
+| Finish | ENIG for the board; select gold fingers for the edge contacts |
+| Gold fingers | Yes; identify both long lower contact sections |
+| Edge bevel | Ask for 30° on the two insertion edges only; retain the original outline and key gap |
+| Solder mask colour | Your choice |
+| Impedance control | Not required for the added analogue audio traces |
+| Assembly | Bare PCB unless separately arranging the original component assembly |
+
+Use the original RGBtoHDMI BOM for the unchanged circuitry and add the new 1 × 4, 2.54 mm header. No pick-and-place or assembly BOM is supplied with this change. Review JLCPCB's rendered copper, mask, drills and bevel positioning before paying. The manufacturer may require review of the inherited fine-pitch solder-mask openings; do not authorise changes to the connector positions or outline.
+
+JLCPCB's published 1 oz track/spacing capability is finer than the upstream board's two reported 0.175 mm gaps, but that does not replace their fabrication review. The added audio tracks are substantially wider and have no new reported clearance violations.
+
+## Verification and inherited findings
+
+The untouched legacy file produced 99 findings when first opened in KiCad 10.0.8. A like-for-like baseline, upgraded and refilled in the same version, has 91. The finished modified board also has exactly those same 91 findings, and no additional ones:
+
+| Current KiCad finding | Baseline | Modified |
+|---|---:|---:|
+| Copper clearance, 0.175 mm versus original 0.200 mm rule | 2 | 2 |
+| Thermal connections with one spoke versus current two-spoke rule | 12 | 12 |
+| Joined fine-pitch solder-mask openings | 51 | 51 |
+| Tiny dangling original track stubs | 2 | 2 |
+| Silkscreen near original board edges | 7 | 7 |
+| Original footprint library availability warnings | 16 | 16 |
+| Original silkscreen clipped by solder mask | 1 | 1 |
+| Unconnected items | 0 | 0 |
+
+These are retained findings, not a clean whole-board DRC pass. The reports and an automated immutable-layout check are supplied. Existing artwork has not been redesigned to remove them.
+
+Before installing, check the unpowered bare board for continuity from header 1 to analogue contact 4, header 4 to analogue contact 3 and both middle pins to ground. Verify no L/R/G shorts. Then check cable pinout and module clearance. Test both stereo channels and listen for noise with the Pi operating before treating this as a proven revision.
+
+## Source and reproduction
+
+The editable PCB is RGBtoHDMI_V1.1_Paula.kicad_pcb, saved with KiCad 10.0.8. The GitHub design directory includes the original RGBtoHDMI board/schematic files, modification script, supplied logo artwork and conversion helper, verification script, DRC reports, preview and the project licence. The original upstream schematic is reference material and does **not** include JPAULA1; use the wiring table above for the new circuitry. Do not forward-annotate the unmodified legacy schematic into the modified PCB.
+
+The scripts expect the design directory's original/, work/ and output/ layout. Run the preparation and exports documented in work/rebuild.sh using the system Python with pcbnew available.
+
+Upstream RGBtoHDMI hardware attribution is preserved on the board. This modified revision is marked UKC / JMC Rev 2 2026-12. The change does not copy the AUDIOT PCB artwork or modify the AmiGUS card.
+
+Sources checked on 8 December 2026:
+
+- [RGBtoHDMI V1.1 source directory](https://github.com/hoglet67/RGBtoHDMI/tree/master/kicad_AmigaAdapter/VideoSlot/V1)
+- [RGBtoHDMI board source at its latest board-file commit](https://github.com/hoglet67/RGBtoHDMI/blob/bcb667f1c2a1aa745d266eb31664b4c39c3d6638/kicad_AmigaAdapter/VideoSlot/V1/videoslotadapter.kicad_pcb)
+- [AmiGUS V13 schematic, sheet 3, J2](https://github.com/necronomfive/AmiGUS-pub/blob/main/PCB/AmiGUS/Schematics/AmiGUS_Schematics_V13.pdf)
+- [Published AUDIOT Gerbers, U1 contacts 3/4 and J1](https://github.com/necronomfive/AmiGUS-pub/blob/main/PCB/AmiGUS/Gerbers/Audiot/AmiGUS_Audiot.zip)
+- [Commodore A500/A2000 Technical Reference Manual, video slot audio and pinouts](https://amiga.net.au/files/Tech_Amiga/Commodore_A500-A2000_Technical_Reference_Manual.pdf)
+- [JLCPCB manufacturing capabilities](https://jlcpcb.com/capabilities/Capabilities)
+- [JLCPCB gold-finger and bevel guidance](https://jlcpcb.com/help/article/jlcpcb-gold-fingers)
+
+Licence: GNU GPL version 3, as supplied by the RGBtoHDMI repository. See the repository LICENSE file.
+
+## Revision and contributor credit
+
+Rev 2 rotates the added audio connector by 90° and uses the right-angle footprint with its outlet pointing opposite to the Denise jumper. It also updates the silkscreen credit and adds the supplied UK Computing and JMC marks. These branding changes do not imply endorsement by the upstream project.
+
+The base board is the V1.1 video-slot adapter in hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)’s V1.1 updates. All original project history and the repository licence are retained in [HoodPaul/RGBtoHDMI](https://github.com/HoodPaul/RGBtoHDMI). The changes are stored separately from the untouched upstream V1 directory under kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula.

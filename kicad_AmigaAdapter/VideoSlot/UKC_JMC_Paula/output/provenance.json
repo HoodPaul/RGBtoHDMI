@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "rgbtohdmi": {
+    "repository": "hoglet67/RGBtoHDMI",
+    "directory": "kicad_AmigaAdapter/VideoSlot/V1",
+    "board_file_commit": "bcb667f1c2a1aa745d266eb31664b4c39c3d6638",
+    "original_git_blob_sha1": {
+      "videoslotadapter.kicad_pcb": "775a2af56ba94b242364040e777af4a48b020b5b",
+      "videoslotadapter.sch": "2be4ee3773edb05fd0c4cff34991a5dbdc46933e",
+      "videoslotadapter-cache.lib": "8c847bc0ccc7e2100555ceee26048e48ba0f6e74",
+      "videoslotadapter.pro": "7f3bf0f0e9df6222cd6b8ccb05915711d5c31f1c"
+    }
+  },
+  "amigus": {
+    "repository": "necronomfive/AmiGUS-pub",
+    "tree_commit": "10398321f982bd8881106d2045d2a91a459e9da7",
+    "schematic_git_blob_sha1": "8cb56af705ec3ae9858b9fba82925c1813723168",
+    "audiot_zip_git_blob_sha1": "7b73522e9917090fe4e2dcf865af2b29440b2036"
+  },
+  "revision": 2,
+  "fork": "https://github.com/HoodPaul/RGBtoHDMI",
+  "description": "Low-mounted right-angle Paula header pointing right; supplied UK Computing and JMC silkscreen artwork; hoglet67 credit"
+}
