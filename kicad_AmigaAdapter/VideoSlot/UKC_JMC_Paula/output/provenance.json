@@ -17,7 +17,7 @@
     "schematic_git_blob_sha1": "8cb56af705ec3ae9858b9fba82925c1813723168",
     "audiot_zip_git_blob_sha1": "7b73522e9917090fe4e2dcf865af2b29440b2036"
   },
-  "revision": 4,
+  "revision": 5,
   "fork": "https://github.com/HoodPaul/RGBtoHDMI",
-  "description": "Align left button header down by 0.86868 mm with a local signal-stub reroute. Reduce RPi/1 font, rotate Paula pin labels, remove numbered legend, align U3 silk and move title/credit to top centre. No rear artwork."
+  "description": "Printed caption changed to Paula Audio. No electrical or mechanical changes from Rev 4. Pin 1 Right, 2/3 GND, 4 Left rechecked against AmiGUS V13 schematic and published AUDIOT Gerbers."
 }

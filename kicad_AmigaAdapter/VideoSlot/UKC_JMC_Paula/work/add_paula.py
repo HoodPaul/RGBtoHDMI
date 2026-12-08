@@ -76,7 +76,7 @@ for number, name in (('3', 'PAULA_L'), ('4', 'PAULA_R')):
 header = pcb.FootprintLoad('/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty', 'PinHeader_1x04_P2.54mm_Horizontal')
 assert header
 header.SetReference('JPAULA1')
-header.SetValue('PAULA OUT (R-G-G-L)')
+header.SetValue('Paula Audio (R-G-G-L)')
 header.SetPosition(point(215.0, 95.0))
 header.SetOrientationDegrees(0)
 board.Add(header)
@@ -113,7 +113,7 @@ for y in (97.54, 100.08):
 
 for y, label in ((95.0, 'R'), (97.54, 'G'), (100.08, 'G'), (102.62, 'L')):
     text(label, 211.0, y, 1.0, angle=90)
-text('PAULA OUT', 208.7, 98.81, 1.1, angle=90)
+text('Paula Audio', 208.7, 98.81, 1.1, angle=90)
 
 # Update the approved silkscreen; only the left button footprint moves.
 right_button_label = next(d for d in board.GetDrawings() if isinstance(d, pcb.PCB_TEXT) and d.GetText() == 'Button' and d.GetPosition().x > pcb.FromMM(150))

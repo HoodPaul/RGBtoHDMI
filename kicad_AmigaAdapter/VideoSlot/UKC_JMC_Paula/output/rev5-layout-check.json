@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "left_button_down_mm": 0.86868,
   "aligned_button_pad_y_mm": [
     67.61988,
@@ -17,5 +17,14 @@
   ],
   "rear_silkscreen_printed_operations": 0,
   "additional_drc_findings": 0,
-  "unconnected_items": 0
+  "unconnected_items": 0,
+  "caption": "Paula Audio",
+  "electrical_changes_from_rev4": false,
+  "verified_pinout": {
+    "1": "Right",
+    "2": "GND",
+    "3": "GND",
+    "4": "Left"
+  },
+  "pinout_reference": "Published AmiGUS V13 schematic J2 and current AUDIOT Gerbers"
 }

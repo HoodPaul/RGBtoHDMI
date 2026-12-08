@@ -1,8 +1,8 @@
-# RGBtoHDMI Amiga Video Slot V1.1 with filtered Paula audio, Rev 4
+# RGBtoHDMI Amiga Video Slot V1.1 with filtered Paula audio, Rev 5
 
-Prepared for Paul Hood, 8 December 2026. Rev 4 supersedes Rev 3. It aligns the left button header with the right one and refines the front silkscreen.
+Prepared for Paul Hood, 8 December 2026. Rev 5 supersedes Rev 4 by changing the printed audio caption to Paula Audio. The pinout and all electrical and mechanical features are unchanged from Rev 4.
 
-The audio connector is now a right-angle 1 × 4 header with a vertical pad row and pins pointing right, opposite to the Denise jumper. It stays low on the board to keep the cable clear of the HDMI output. The UK Computing logo is at the bottom left, with the JMC logo at the top left. The separate UK Computing wording and revision/date caption have been removed. Both Denise labels use the same regular font style, size and stroke width. The credit reads **Based on work by hoglet67** and is now at the top centre. RPi/1 uses 1.0 mm regular lettering, the R/G/G/L labels are rotated 90° to match PAULA OUT, the numbered pin legend is removed, and the U3 reference is aligned vertically with U2.
+The audio connector is now a right-angle 1 × 4 header with a vertical pad row and pins pointing right, opposite to the Denise jumper. It stays low on the board to keep the cable clear of the HDMI output. The UK Computing logo is at the bottom left, with the JMC logo at the top left. The separate UK Computing wording and revision/date caption have been removed. Both Denise labels use the same regular font style, size and stroke width. The credit reads **Based on work by hoglet67** and is now at the top centre. RPi/1 uses 1.0 mm regular lettering, the R/G/G/L labels are rotated 90° to match Paula Audio, the numbered pin legend is removed, and the U3 reference is aligned vertically with U2.
 
 **Status: prototype fabrication files.** The new audio connections pass the comparison against the original layout, with no additional DRC findings and no unrouted connections. The original design's findings in current KiCad remain. This board has not been manufactured, fitted or tested for audio noise. Check the new header against your fitted module before ordering.
 
@@ -18,7 +18,7 @@ The physical card-edge geometry is unchanged. Only the two newly used analogue c
 
 This is an analogue **Paula output** from the RGBtoHDMI card, intended to connect to the **AMIGA INPUT / J2** on AmiGUS. It does not inject audio into HDMI.
 
-Viewed from the component side, with the edge fingers down and rear bracket holes at the right, the new header reads **R G G L** from top to bottom. The square pad is pin 1, R, at the top of the new vertical row.
+Viewed from the component side, with the edge fingers down and rear bracket holes at the right, the new header reads **R G G L** from top to bottom. The square pad is pin 1, R, at the top of the new vertical row. When the board is rotated clockwise so the vertical caption is upright, this appears as L–G–G–R from left to right. Viewing from the opposite face also reverses the apparent order. The copper layer used for a trace does not determine its audio channel.
 
 | New header pin | Signal | Source on video slot | Destination on AmiGUS V13 |
 |---|---|---|---|
@@ -52,7 +52,7 @@ The short traces, existing ground pours and local ground stitching aim to limit 
 
 ## JLCPCB upload and ordering
 
-Upload **RGBtoHDMI_Paula_Rev4_Gerbers_PROTOTYPE.zip** directly. It contains both copper layers, both solder masks, both silkscreens, paste layers, the outline, a Gerber job file and metric Excellon drill files. The empty NPTH file is intentional: the upstream mounting holes are plated, and that has been preserved.
+Upload **RGBtoHDMI_Paula_Rev5_Gerbers_PROTOTYPE.zip** directly. It contains both copper layers, both solder masks, both silkscreens, paste layers, the outline, a Gerber job file and metric Excellon drill files. The empty NPTH file is intentional: the upstream mounting holes are plated, and that has been preserved.
 
 | Setting | Value / instruction |
 |---|---|
@@ -113,12 +113,14 @@ Licence: GNU GPL version 3, as supplied by the RGBtoHDMI repository. See the rep
 
 ## Back of the board
 
-There are no components, printed text or logos on the rear. The rear copper includes digital routing, the left Paula audio trace and ground pours. The bottom silkscreen Gerber is supplied for completeness but has no printed artwork. See output/RGBtoHDMI_Paula_Rev4_Back.png for the rear preview.
+There are no components, printed text or logos on the rear. The rear copper includes digital routing, the left Paula audio trace and ground pours. The bottom silkscreen Gerber is supplied for completeness but has no printed artwork. See output/RGBtoHDMI_Paula_Rev5_Back.png for the rear preview.
 
 ## Revision and contributor credit
 
 Rev 2 introduced the low-mounted right-angle Paula connector. Rev 3 updated the front branding and Denise lettering. Rev 4 moves JButton2 down by 0.86868 mm, preserving its pin assignments and rerouting only its short signal stub. Its two pad rows now share Y = 67.61988 mm and Y = 70.15988 mm with the right button connector. The Button caption also follows the new alignment.
 
-Rev 4 also reduces RPi/1 to the regular 1.0 mm font, rotates each Paula pin label by 90°, removes the separate numbered legend, aligns the U3 reference with U2 and moves the title/credit to the top centre. The logo positions from Rev 3 remain. See output/rev4-layout-check.json and output/verification.json for the checked changes and retained upstream DRC findings.
+Rev 4 also reduces RPi/1 to the regular 1.0 mm font, rotates each Paula pin label by 90°, removes the separate numbered legend, aligns the U3 reference with U2 and moves the title/credit to the top centre. The logo positions from Rev 3 remain. See output/rev5-layout-check.json and output/verification.json for the checked changes and retained upstream DRC findings.
 
 The base board is the V1.1 video-slot adapter in hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)'s V1.1 updates. All original project history and the repository licence are retained in [HoodPaul/RGBtoHDMI](https://github.com/HoodPaul/RGBtoHDMI). The changes are stored separately from the untouched upstream V1 directory under kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula.
+
+Rev 5 uses the requested title-case caption **Paula Audio**. Capital letters are a silkscreen styling choice. Pin 1 remains Right, pins 2/3 Ground and pin 4 Left, matching the published AmiGUS V13 input and current AUDIOT Gerbers. The photograph differs at the square-pad end, so verify L-to-L/R-to-R cable continuity on the actual hardware.

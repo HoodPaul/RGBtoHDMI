@@ -10674,7 +10674,7 @@
 				)
 			)
 		)
-		(property "Value" "PAULA OUT (R-G-G-L)"
+		(property "Value" "Paula Audio (R-G-G-L)"
 			(at 4.385 9.89 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11598,7 +11598,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "PAULA OUT"
+	(gr_text "Paula Audio"
 		(at 208.7 98.81 90)
 		(layer "F.SilkS")
 		(uuid "5d016097-d482-4a12-9286-2685a18d3661")
