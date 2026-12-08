@@ -1,0 +1,36 @@
+{
+  "source_archive": "https://github.com/necronomfive/AmiGUS-pub/blob/main/PCB/AmiGUS/Gerbers/Audiot/AmiGUS_Audiot.zip",
+  "archive_git_blob_sha1": "7b73522e9917090fe4e2dcf865af2b29440b2036",
+  "silkscreen_file": "AmiGUS_Audiot-F_Silkscreen.gbr",
+  "silkscreen_matches_user_photograph": true,
+  "published_audiot_header": [
+    {
+      "pin": 1,
+      "pad_shape": "square",
+      "silkscreen": "L",
+      "copper_layer": "F.Cu",
+      "video_slot_pin": 4,
+      "video_slot_signal": "FLTRIGHT",
+      "actual_channel": "Right",
+      "connected_track_segments": 5
+    },
+    {
+      "pin": 4,
+      "pad_shape": "round",
+      "silkscreen": "R",
+      "copper_layer": "B.Cu",
+      "video_slot_pin": 3,
+      "video_slot_signal": "FLTLEFT",
+      "actual_channel": "Left",
+      "connected_track_segments": 2
+    }
+  ],
+  "conclusion": "The published AUDIOT outer L/R silkscreen labels are opposite to the published copper signal mapping. This is an internal artwork discrepancy, not a photograph versus revision difference.",
+  "our_header_and_amigus_v13_j2": {
+    "1": "Right",
+    "2": "Ground",
+    "3": "Ground",
+    "4": "Left"
+  },
+  "our_pcb_and_gerbers_changed": false
+}

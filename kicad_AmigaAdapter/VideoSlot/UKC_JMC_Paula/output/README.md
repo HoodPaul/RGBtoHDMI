@@ -27,7 +27,16 @@ Viewed from the component side, with the edge fingers down and rear bracket hole
 | 3 | Ground | Existing common ground planes | J2 pin 3 |
 | 4 | Left | Original analogue bank, contact 3; back copper | J2 pin 4, AUD_AMI_IN_L |
 
-The pin numbers above have been checked against the published AmiGUS V13 schematic and current AUDIOT Gerbers. The photographed AUDIOT appears to show L at its square-pad end, whereas the current published Gerbers and AmiGUS schematic put R on pin 1. Therefore **check the channel markings and cable continuity on your actual card rather than relying on the photograph or cable colours**. A cable that swaps the outer pins swaps left and right.
+The pin numbers above have been checked against the published AmiGUS V13 input schematic and the actual AUDIOT copper routing. The published AUDIOT files contain an internal silkscreen/copper discrepancy, and the photograph agrees with that published silkscreen:
+
+| AUDIOT header pad | Printed label | Actual copper connection | Electrical channel |
+|---|---|---|---|
+| 1, square | L | Original video-slot contact 4, front copper, FLTRIGHT | Right |
+| 4, round | R | Original video-slot contact 3, back copper, FLTLEFT | Left |
+
+The outer L/R labels on AUDIOT therefore appear reversed relative to its copper. This is not explained by a different photograph, rotation or viewing side. The continuous copper paths were checked from header pad 1 at (35.525, 14.700) mm to contact 4 at (43.065, 25.000) mm, and header pad 4 at (43.145, 14.700) mm to contact 3 on the opposite copper face. See output/audiot-pinout-check.json for the recorded evidence.
+
+Our board uses the electrical signal names: square pin 1 is Right and pin 4 is Left. For the published AmiGUS V13 J2 input, connect header pin 1 to J2 pin 1, 2 to 2, 3 to 3 and 4 to 4. **Check the actual cable continuity by pin number; do not use the old AUDIOT printed L/R labels or wire colours as the sole reference.** A lead that exchanges the outer pins swaps stereo channels.
 
 The extension-bank raw audio contacts 33 and 35 are deliberately unused. The selected filtered outputs match the published AUDIOT signal sources and preserve the Amiga's normal output filtering and software control. No extra capacitors, resistors or filters have been inserted into the audio path.
 
@@ -123,4 +132,4 @@ Rev 4 also reduces RPi/1 to the regular 1.0 mm font, rotates each Paula pin labe
 
 The base board is the V1.1 video-slot adapter in hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)'s V1.1 updates. All original project history and the repository licence are retained in [HoodPaul/RGBtoHDMI](https://github.com/HoodPaul/RGBtoHDMI). The changes are stored separately from the untouched upstream V1 directory under kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula.
 
-Rev 5 uses the requested title-case caption **Paula Audio**. Capital letters are a silkscreen styling choice. Pin 1 remains Right, pins 2/3 Ground and pin 4 Left, matching the published AmiGUS V13 input and current AUDIOT Gerbers. The photograph differs at the square-pad end, so verify L-to-L/R-to-R cable continuity on the actual hardware.
+Rev 5 uses the requested title-case caption **Paula Audio**. Capital letters are a silkscreen styling choice. Pin 1 remains Right, pins 2/3 Ground and pin 4 Left, matching the published AmiGUS V13 input and current AUDIOT Gerbers. The photograph matches the published AUDIOT silkscreen; it is that silkscreen which disagrees with the published copper mapping. Verify actual pin-number continuity rather than relying on the AUDIOT printed L/R labels.

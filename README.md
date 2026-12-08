@@ -6,6 +6,7 @@ This fork adds a filtered Paula stereo output for the AmiGUS AMIGA INPUT to the 
 - [Rev 5 Gerber ZIP](kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula/RGBtoHDMI_Paula_Rev5_Gerbers_PROTOTYPE.zip)
 - [Editable KiCad PCB](kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula/output/RGBtoHDMI_V1.1_Paula.kicad_pcb)
 - [Layout verification](kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula/output/verification.json)
+- [AUDIOT silkscreen/copper pinout check](kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula/output/audiot-pinout-check.json)
 
 **Prototype: not hardware tested.** No extra DRC findings were introduced, but the inherited findings in the original board remain. Check the installed module and mating cable clearance before ordering. The left button header moves down by 0.86868 mm with a local signal-stub reroute. Other original component positions, the Raspberry Pi connector, mounting holes and outline are preserved.
 
