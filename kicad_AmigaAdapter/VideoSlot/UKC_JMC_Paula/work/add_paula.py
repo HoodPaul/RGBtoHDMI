@@ -139,7 +139,7 @@ for drawing in list(board.GetDrawings()):
 u2 = next(f for f in board.GetFootprints() if f.GetReference() == 'U2')
 u3 = next(f for f in board.GetFootprints() if f.GetReference() == 'U3')
 u3.Reference().SetPosition(pcb.VECTOR2I(u3.Reference().GetPosition().x, u2.Reference().GetPosition().y))
-text('RGBtoHDMI V1.1 + Paula\nBased on work by hoglet67', 168.5, 62.5, 1.0)
+text('RGBtoHDMI + Audio\nBased on work by hoglet67', 168.5, 62.5, 1.0)
 add_logo(board, ROOT/'assets/uk-computing.png', 'LOGO_UKC', 104.5, 96.0, 20.0)
 add_logo(board, ROOT/'assets/jmc.png', 'LOGO_JMC', 104.5, 62.6, 20.0,
          square_j_top_right=True)

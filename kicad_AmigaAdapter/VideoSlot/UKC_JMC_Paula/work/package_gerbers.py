@@ -1,12 +1,12 @@
-"""Package the Rev 7 fabrication layers with their licence and source notice."""
+"""Package the Rev 8 fabrication layers with their licence and source notice."""
 from pathlib import Path
 import argparse
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FILENAME = 'RGBtoHDMI_Paula_Rev7_Gerbers_PROTOTYPE.zip'
-NOTICE = '''RGBtoHDMI + Paula Audio, Rev 7
-Independent modification for Paul, 8 December 2026.
+FILENAME = 'RGBtoHDMI_Paula_Rev8_Gerbers_PROTOTYPE.zip'
+NOTICE = '''RGBtoHDMI + Audio, Rev 8
+Independent modification for Paul, 10 December 2026.
 
 Based on hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)'s
 V1.1 Amiga video-slot adapter. Original notices are retained.

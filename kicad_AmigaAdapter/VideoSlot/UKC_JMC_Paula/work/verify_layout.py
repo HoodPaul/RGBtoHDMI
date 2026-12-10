@@ -76,6 +76,13 @@ introduced = [v for v in result['violations'] if issue_key(v) in additional]
 assert not introduced, introduced
 assert not result['unconnected_items']
 
+title = [d for d in modified.GetDrawings()
+         if isinstance(d, p.PCB_TEXT) and d.GetText().startswith('RGBtoHDMI')]
+assert len(title) == 1
+assert title[0].GetText() == 'RGBtoHDMI + Audio\nBased on work by hoglet67'
+assert title[0].GetLayer() == p.F_SilkS
+assert xy(title[0].GetPosition()) == (p.FromMM(168.5), p.FromMM(62.5))
+
 header = next(f for f in modified.GetFootprints() if f.GetReference() == 'JPAULA1')
 assert header.GetOrientationDegrees() % 360 == 180
 expected_audio = {
@@ -129,6 +136,9 @@ report = {
  'modified_drc_issues': len(result['violations']),
  'new_drc_issues': len(introduced),
  'unconnected_items': len(result['unconnected_items']),
+ 'top_silkscreen': {'title': 'RGBtoHDMI + Audio',
+                    'credit': 'Based on work by hoglet67',
+                    'position_mm': [168.5, 62.5]},
  'audio_header': {
      'rotation_deg': 180, 'points': 'left', 'caption': 'Audio',
      'pad_row_x_mm': 215.0, 'centre_y_mm': 98.81,

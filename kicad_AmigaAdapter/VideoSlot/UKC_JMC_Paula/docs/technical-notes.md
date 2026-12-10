@@ -1,6 +1,6 @@
-# Technical notes: RGBtoHDMI + Paula Audio, Rev 7
+# Technical notes: RGBtoHDMI + Audio, Rev 8
 
-Modified for Paul, 8 December 2026. Rev 7 corrects the upper-right corner of the J in the JMC logo to a square corner and positions the printed logo exactly 2.00 mm from both the top and left outline edges. Only front silkscreen geometry changes from Rev 6. All copper, drill positions, component pads, audio pin assignments and the board outline are retained.
+Modified for Paul, 10 December 2026. Rev 8 changes the top silkscreen title to **RGBtoHDMI + Audio**, with **Based on work by hoglet67** retained beneath it. The text position and font are unchanged. Only the title on the front silkscreen changes from Rev 7; all copper, drill positions, component pads, audio pin assignments, logos and the board outline are retained.
 
 The audio connector is now a right-angle 1 × 4 header with a vertical pad row and pins pointing left, in the same direction as the Denise jumper. It stays low on the board to keep the cable clear of the HDMI output. The UK Computing logo is at the bottom left, with the corrected JMC logo at the top left, using equal 2.00 mm edge gaps. The separate UK Computing wording and revision/date caption have been removed. Both Denise labels use the same regular font style, size and stroke width. The credit reads **Based on work by hoglet67** and is now at the top centre. RPi/1 uses 1.0 mm regular lettering, the L/G/G/R labels and Audio caption use matching 270° lettering on the clear right side of the header, the numbered pin legend is removed, and the U3 reference is aligned vertically with U2.
 
@@ -61,7 +61,7 @@ The short traces, existing ground pours and local ground stitching aim to limit 
 
 ## JLCPCB upload and ordering
 
-Upload **RGBtoHDMI_Paula_Rev7_Gerbers_PROTOTYPE.zip** directly. It contains both copper layers, both solder masks, both silkscreens, paste layers, the outline, a Gerber job file and metric Excellon drill files. The empty NPTH file is intentional: the upstream mounting holes are plated, and that has been preserved.
+Upload **RGBtoHDMI_Paula_Rev8_Gerbers_PROTOTYPE.zip** directly. It contains both copper layers, both solder masks, both silkscreens, paste layers, the outline, a Gerber job file and metric Excellon drill files. The empty NPTH file is intentional: the upstream mounting holes are plated, and that has been preserved.
 
 | Setting | Value / instruction |
 |---|---|
@@ -126,13 +126,13 @@ Licence: GNU GPL version 3, as supplied by the RGBtoHDMI repository. See the rep
 
 ## Back of the board
 
-There are no components, printed text or logos on the rear. The rear copper includes digital routing, the left Paula audio trace and ground pours. The bottom silkscreen Gerber is supplied for completeness but has no printed artwork. See output/RGBtoHDMI_Paula_Rev7_Back.png for the rear preview.
+There are no components, printed text or logos on the rear. The rear copper includes digital routing, the left Paula audio trace and ground pours. The bottom silkscreen Gerber is supplied for completeness but has no printed artwork. See output/RGBtoHDMI_Paula_Rev8_Back.png for the rear preview.
 
 ## Revision and contributor credit
 
 Rev 2 introduced the low-mounted right-angle Paula connector. Rev 3 updated the front branding and Denise lettering. Rev 4 moves JButton2 down by 0.86868 mm, preserving its pin assignments and rerouting only its short signal stub. Its two pad rows now share Y = 67.61988 mm and Y = 70.15988 mm with the right button connector. The Button caption also follows the new alignment.
 
-Rev 4 also reduces RPi/1 to the regular 1.0 mm font, rotates each Paula pin label by 90°, removes the separate numbered legend, aligns the U3 reference with U2 and moves the title/credit to the top centre. The logo positions from Rev 3 remain. See output/rev7-layout-check.json and output/verification.json for the checked changes and retained upstream DRC findings.
+Rev 4 also reduces RPi/1 to the regular 1.0 mm font, rotates each Paula pin label by 90°, removes the separate numbered legend, aligns the U3 reference with U2 and moves the title/credit to the top centre. The logo positions from Rev 3 remain. See output/rev8-layout-check.json and output/verification.json for the checked changes and retained upstream DRC findings.
 
 The base board is the V1.1 video-slot adapter in hoglet67/RGBtoHDMI, including Roger Lueder (Bloodmosher)'s V1.1 updates. All original project history and the repository licence are retained in [HoodPaul/RGBtoHDMI](https://github.com/HoodPaul/RGBtoHDMI). The changes are stored separately from the untouched upstream V1 directory under kicad_AmigaAdapter/VideoSlot/UKC_JMC_Paula.
 
@@ -141,3 +141,5 @@ Rev 5 uses the requested title-case caption **Paula Audio**. Capital letters are
 Rev 6 turns JPAULA1 by 180° and shortens its caption to **Audio**. The existing four drill centres are retained, with square pin 1 now at the bottom. Only the audio signal routes and associated header/pin silkscreen change from Rev 5; the other footprint positions, pads, tracks and board outline are retained.
 
 Rev 7 corrects the JMC J’s upper-right corner to square and sets equal 2.00 mm top/left printed-ink margins. Only that logo’s front silkscreen changes; the Rev 6 left-pointing Audio header and all electrical and mechanical geometry are retained.
+
+Rev 8 changes only the top title from **RGBtoHDMI V1.1 + Paula** to **RGBtoHDMI + Audio**. The hoglet67 credit, title placement and font are retained. The PCB source outside that title string and every fabrication file other than the front silkscreen are byte-identical to Rev 7.

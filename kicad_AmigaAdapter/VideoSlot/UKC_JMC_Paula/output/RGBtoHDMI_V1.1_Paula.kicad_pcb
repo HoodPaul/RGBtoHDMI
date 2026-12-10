@@ -11520,7 +11520,7 @@
 			)
 		)
 	)
-	(gr_text "RGBtoHDMI V1.1 + Paula\nBased on work by hoglet67"
+	(gr_text "RGBtoHDMI + Audio\nBased on work by hoglet67"
 		(at 168.5 62.5 0)
 		(layer "F.SilkS")
 		(uuid "680ef935-9df7-4435-8a79-56ac9714dfa0")

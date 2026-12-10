@@ -44,6 +44,14 @@
   "modified_drc_issues": 91,
   "new_drc_issues": 0,
   "unconnected_items": 0,
+  "top_silkscreen": {
+    "title": "RGBtoHDMI + Audio",
+    "credit": "Based on work by hoglet67",
+    "position_mm": [
+      168.5,
+      62.5
+    ]
+  },
   "audio_header": {
     "rotation_deg": 180,
     "points": "left",

@@ -1,0 +1,26 @@
+{
+  "revision": 8,
+  "compared_with_revision": 7,
+  "only_cad_geometry_change": "Top front silkscreen title",
+  "previous_title": "RGBtoHDMI V1.1 + Paula",
+  "title": "RGBtoHDMI + Audio",
+  "credit": "Based on work by hoglet67",
+  "all_pcb_source_outside_title_string_byte_identical": true,
+  "project_settings_byte_identical": true,
+  "non_front_silk_cam_files_byte_identical": [
+    "RGBtoHDMI_V1.1_Paula-B_Cu.gbl",
+    "RGBtoHDMI_V1.1_Paula-B_Mask.gbs",
+    "RGBtoHDMI_V1.1_Paula-B_Paste.gbp",
+    "RGBtoHDMI_V1.1_Paula-B_Silkscreen.gbo",
+    "RGBtoHDMI_V1.1_Paula-Edge_Cuts.gm1",
+    "RGBtoHDMI_V1.1_Paula-F_Cu.gtl",
+    "RGBtoHDMI_V1.1_Paula-F_Mask.gts",
+    "RGBtoHDMI_V1.1_Paula-F_Paste.gtp",
+    "RGBtoHDMI_V1.1_Paula-NPTH.drl",
+    "RGBtoHDMI_V1.1_Paula-PTH.drl",
+    "RGBtoHDMI_V1.1_Paula-job.gbrjob"
+  ],
+  "drc_findings_identical_to_rev7": 91,
+  "new_drc_findings": 0,
+  "unconnected_items": 0
+}
